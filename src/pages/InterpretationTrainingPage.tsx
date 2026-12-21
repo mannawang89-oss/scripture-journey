@@ -449,6 +449,7 @@ export default function InterpretationTrainingPage() {
                   <div className={quizIsCorrect ? 'quiz-feedback correct' : 'quiz-feedback incorrect'}>
                     <strong>{quizIsCorrect ? '回答正确' : '再理解一下'}</strong>
                     <p>{currentQuiz.explanation}</p>
+                    {!quizIsCorrect && <button onClick={() => toggleError(lessonKey)}>{errorNotebook.includes(lessonKey) ? '已加入复习本 · 移除' : '加入错题复习本'}</button>}
                     <button onClick={() => setQuizSubmitted((items) => items.filter((item) => item !== lessonKey))}>重新作答</button>
                   </div>
                 )}
