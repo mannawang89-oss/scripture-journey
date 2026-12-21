@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E7%A5%A2%E7%9A%84%E5%B8%90%E5%B9%95%E5%9C%A8%E4%BA%BA%E9%97%B4&display=swap');
 
 :root {
   font-family: 'Noto Sans SC', system-ui, sans-serif;
@@ -112,17 +113,26 @@ button { cursor: pointer; }
   border: 1px solid rgba(182,150,104,.13);
 }
 .hero-grid { display: block; }
-.hero-copy { max-width: 590px; }
+.hero-copy { max-width: 760px; }
 .eyebrow { color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
 .hero h1, .section-heading h2, .book-card h3, .chapter-intro h3 {
   font-family: 'Noto Serif SC', serif;
 }
 .hero-volume { margin: 0 0 20px; color: var(--gold); font: 500 13px/1.2 'Cormorant Garamond', serif; letter-spacing: .2em; text-transform: uppercase; }
 .hero-ornament { display: block; width: 38px; padding-bottom: 15px; color: var(--gold); border-bottom: 1px solid var(--gold); font-size: 10px; }
-.hero h1 { max-width: 600px; margin: 24px 0 20px; font-size: clamp(36px, 4.5vw, 55px); line-height: 1.3; letter-spacing: .02em; font-weight: 500; }
+.hero .hero-copy h1 {
+  margin: 20px 0 0;
+  font-family: 'Ma Shan Zheng', 'Kaiti SC', STKaiti, KaiTi, cursive;
+  font-size: clamp(52px, 7.1vw, 98px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: .025em;
+  color: #3a291e;
+  text-shadow: 0 1px 14px rgba(255, 248, 231, .5);
+}
 .hero-copy .hero-intro { max-width: 520px; margin: 0; color: #705f53; line-height: 1.9; font-size: 15px; }
-.hero-text-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 30px; padding-bottom: 7px; color: #d1b483; border-bottom: 1px solid currentColor; font-size: 14px; letter-spacing: .06em; }
-.hero-text-link:hover { color: #f0d6a7; }
+.hero-text-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 30px; padding-bottom: 7px; color: #73512d; border-bottom: 1px solid currentColor; font-size: 14px; letter-spacing: .06em; }
+.hero-text-link:hover { color: #3a291e; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid transparent; transition: .2s ease; }
 .button-primary { background: var(--accent); color: #17120f; }
@@ -283,7 +293,7 @@ button { cursor: pointer; }
   .hero-grid, .reading-layout { grid-template-columns: 1fr; }
   .hero { padding-top: 58px; }
   .hero-grid { gap: 50px; }
-  .hero-copy { text-align: center; }
+  .hero-copy { margin-inline: auto; text-align: center; }
   .hero-ornament { margin: 0 auto; }
   .hero h1, .hero-copy .hero-intro { margin-left: auto; margin-right: auto; }
   .hero-visual { width: min(430px, 100%); min-height: 360px; margin: 0 auto; }
@@ -295,8 +305,21 @@ button { cursor: pointer; }
 @media (max-width: 620px) {
   .container { width: min(100% - 28px, var(--max)); }
   .header-inner { height: 66px; }
-  .hero { padding: 50px 0 58px; }
-  .hero h1 { font-size: 34px; line-height: 1.38; }
+  .hero {
+    min-height: 510px;
+    align-items: flex-end;
+    padding: 125px 0 56px;
+    background:
+      linear-gradient(0deg, #f5e7cb 0%, rgba(247, 233, 207, .96) 30%, rgba(248, 238, 217, .76) 58%, rgba(248, 238, 217, .10) 100%),
+      url('/images/cologne-cathedral-bg.png') 66% top / cover no-repeat;
+  }
+  .hero .hero-copy h1 {
+    max-width: 4.22em;
+    margin-inline: auto;
+    font-size: clamp(44px, 12.5vw, 70px);
+    line-height: 1.1;
+  }
+  .hero-text-link { margin-top: 22px; }
   .hero-visual { min-height: 310px; }
   .paper-front { inset: 12px 26px 34px 4px; padding: 36px 28px; }
   .paper-back { inset: 35px 5px 0 56px; }
