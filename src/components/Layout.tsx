@@ -6,6 +6,7 @@ const links = [
   { to: '/', label: '首页' },
   { to: '/bible', label: '圣经' },
   { to: '/sermons', label: '讲道' },
+  { to: '/training', label: '释经训练' },
 ]
 
 export default function Layout() {
