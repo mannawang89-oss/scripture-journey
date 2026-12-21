@@ -20,3 +20,59 @@
 .quiz-feedback p{margin:6px 0 10px;font-size:13px;line-height:1.8}
 .quiz-feedback button{padding:0;border:0;background:transparent;color:#805d39;text-decoration:underline;font-size:12px;cursor:pointer}
 @media(max-width:520px){.lesson-quiz-heading{align-items:flex-start;flex-direction:column}.lesson-quiz{padding:18px 14px}}
+
+.training-workbench{margin-top:42px;padding:30px;background:#e9dece;border:1px solid #cdb18d;color:#49392f}
+.workbench-heading,.unit-exams-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.workbench-heading h2,.unit-exams-heading h3{margin:7px 0;font:600 25px/1.4 'Noto Serif SC',serif}
+.workbench-heading p,.unit-exams-heading p{margin:0;color:#776657;font-size:12px;line-height:1.8}
+.learning-score{width:94px;height:94px;flex:0 0 94px;border:1px solid #b58c5d;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.learning-score strong{font:500 34px 'Cormorant Garamond',serif;color:#88623a}
+.learning-score span{font-size:9px;color:#806b58}
+.learning-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0;border-top:1px solid #d1b995;border-bottom:1px solid #d1b995}
+.learning-stats>div{padding:17px 12px;border-right:1px solid #d1b995}
+.learning-stats>div:last-child{border-right:0}
+.learning-stats strong{display:block;color:#795735;font:500 25px 'Cormorant Garamond',serif}
+.learning-stats strong small{font:400 13px 'Cormorant Garamond',serif}
+.learning-stats span{display:block;margin-top:4px;color:#806b58;font-size:11px}
+.workbench-columns{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.workbench-card{padding:20px;background:rgba(255,255,255,.42);border:1px solid #d7c3a8}
+.workbench-card-title{display:flex;align-items:center;gap:10px;color:#926c42}
+.workbench-card-title strong,.workbench-card-title small{display:block}
+.workbench-card-title strong{font:600 15px 'Noto Serif SC',serif;color:#49392f}
+.workbench-card-title small{margin-top:4px;font:600 9px 'Cormorant Garamond',serif;letter-spacing:.12em;color:#9b7a55}
+.workbench-prompt,.workbench-hint{margin:14px 0;color:#675448;font-size:12px;line-height:1.9}
+.practice-label{display:block;margin:14px 0 7px;color:#85613b;font-size:11px;font-weight:700}
+.workbench-card textarea{width:100%;resize:vertical;box-sizing:border-box;padding:12px;border:1px solid #d1b995;background:rgba(255,255,255,.62);color:#49392f;font:13px/1.8 'Noto Serif SC',serif;outline:none}
+.workbench-card textarea:focus{border-color:#9e784e}
+.practice-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.practice-footer span,.autosave-note{color:#8d7967;font-size:10px}
+.practice-footer button,.exam-submit{padding:9px 15px;border:0;background:#6b5041;color:#fff3e5;font-size:11px;cursor:pointer}
+.practice-footer button:disabled,.exam-submit:disabled{opacity:.4;cursor:not-allowed}
+.ai-grading-notice{margin-top:16px;padding:13px 14px;border-left:3px solid #b48b52;background:#efe4d3}
+.ai-grading-notice strong{font-size:11px;color:#785a39}
+.ai-grading-notice p{margin:6px 0 0;color:#796958;font-size:10px;line-height:1.8}
+.empty-notebook{padding:18px;background:rgba(255,255,255,.36);color:#8b7968;font-size:11px}
+.error-list{display:grid;gap:9px;max-height:220px;overflow:auto}
+.error-item{padding:10px 12px;background:rgba(255,255,255,.42);border-left:2px solid #bd8b76}
+.error-item span{font-size:10px;color:#96714b}
+.error-item p{margin:5px 0;color:#51443b;font-size:12px;line-height:1.6}
+.error-item button,.quiz-feedback button{margin:4px 10px 0 0;padding:0;border:0;background:transparent;color:#805d39;text-decoration:underline;font-size:11px;cursor:pointer}
+.autosave-note{display:block;margin-top:7px}
+.unit-exams{margin-top:24px;padding-top:22px;border-top:1px solid #d1b995}
+.unit-exams-heading h3{font-size:19px}
+.exam-progress{white-space:nowrap;color:#8b6945;font-size:11px}
+.exam-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+.exam-tab{display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #cbb18f;background:transparent;color:#705b48;font-size:11px;cursor:pointer}
+.exam-tab.active{background:#6b5041;border-color:#6b5041;color:#fff3e5}
+.exam-panel{padding:18px;background:rgba(255,255,255,.38);border:1px solid #d7c3a8}
+.exam-question{padding:12px 0;border-bottom:1px solid #ddcdb8}
+.exam-question h4{margin:0 0 10px;color:#49392f;font:600 13px/1.7 'Noto Serif SC',serif}
+.exam-options{display:grid;gap:7px}
+.exam-option{display:flex;gap:8px;align-items:flex-start;color:#625144;font-size:11px;line-height:1.7}
+.exam-option input{margin-top:3px;accent-color:#8d6843}
+.exam-explanation{margin:9px 0 0;padding:8px 10px;background:#f1e3dc;color:#885b4c;font-size:10px;line-height:1.8}
+.exam-explanation.good{background:#e3eadc;color:#526b49}
+.exam-submit{margin-top:15px}
+.exam-result{margin-top:15px;padding:12px;background:#e2eadc;color:#536b49;font-size:12px}
+@media(max-width:760px){.training-workbench{padding:20px 15px}.workbench-columns{grid-template-columns:1fr}.learning-stats{grid-template-columns:repeat(2,1fr)}.learning-stats>div:nth-child(2){border-right:0}.learning-stats>div:nth-child(-n+2){border-bottom:1px solid #d1b995}.workbench-heading{align-items:flex-start}.unit-exams-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.learning-score{width:76px;height:76px;flex-basis:76px}.learning-score strong{font-size:28px}.practice-footer{align-items:flex-start;flex-direction:column}}
