@@ -758,7 +758,7 @@ export default function InterpretationTrainingPage() {
                 </div>
                 <div role="status" aria-live="polite" style={{ marginTop: '10px', minHeight: '1.5em', fontSize: '12px', lineHeight: 1.7, color: practiceIsSaved && practiceSaveError?.key !== lessonKey ? '#526649' : '#85613b' }}>
                   {practiceSaveError?.key === lessonKey ? practiceSaveError.message :
-                    practiceIsSaved ? `练习已保存 · ${new Date(savedPracticeVersion.savedAt).toLocaleString('zh-CN', { hour12: false }) : ''} · 刷新后可继续查看` :
+                    practiceIsSaved ? `练习已保存 · ${new Date(savedPracticeVersion.savedAt).toLocaleString('zh-CN', { hour12: false })} · 刷新后可继续查看` :
                     savedPracticeVersion ? '内容已修改，点击「保存练习」确认最新版本。' :
                     legacyPracticeSaved.includes(lessonKey) ? '本课曾保存，点击「保存练习」确认当前版本。' :
                     currentPracticeDraft.trim() ? '草稿尚未正式保存。' : ''}
