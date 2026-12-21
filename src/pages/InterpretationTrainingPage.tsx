@@ -26,40 +26,40 @@ const modules: Module[] = [
     number: '01',
     title: '读懂一段经文：从句子到段落',
     subtitle: '观察 · 语境 · 结构',
-    description: '先不急着解释单句，学习看见作者怎样把一句、几句和整段连成一个完整意思。',
+    description: '本单元旨在训练学习者从句子、句群及段落层面观察文本，辨识作者组织思想与展开论述的方式。',
     lessons: [
       {
         title: '为什么不能把每节经文当成独立句子',
         focus: '上下文与段落意识',
         time: '20 分钟',
-        objective: '辨认经文中的连接词、指代词、重复词和论证推进，初步恢复段落的连续语感。',
+        objective: '识别经文中的连接词、指代关系、重复词语及论证层次，说明各句之间的语义联系与段落发展。',
         content: [
-          '圣经的章节和节数是帮助定位的标记，不是作者原本写作时每一句之间的墙。读经时若每读完一节就停下来解释，很容易把作者连续推进的思想切碎。',
-          '阅读时先问：这一段从哪里开始？作者正在回应什么问题？前一句提出了什么，后一句又怎样承接？“所以、因为、但是、如今、这样”等词，常常是思想转折或因果关系的路标。',
-          '代词也要追踪。“他、他们、这事、这些、那日”分别指谁或什么？若指代对象没有找准，整段意思就可能偏离。',
-          '重复出现的词语通常不是赘词，而是作者刻意放置的线索。把重复词圈出来，再观察它们如何推动主题。'
+          '圣经的章、节编号主要用于检索与定位，并非原始文本固有的思想分界。解释经文时，应优先考察作者论述的连续性。若将每节经文孤立处理，容易忽略作者论述的连贯性，并导致对段落主旨的片面理解。',
+          '阅读时应考察：段落的起止范围为何？作者正在回应什么问题？前后句之间存在怎样的承接、补充或转折关系？“所以”“因为”“但是”“如今”“这样”等连接表达，通常标示因果、转折、递进或总结等逻辑关系。',
+          '还应明确代词及指示语的具体所指。“他、他们、这事、这些、那日”分别指谁或什么？若指代对象没有找准，整段意思就可能偏离。',
+          '重复出现的词语可能承担强调主题、组织段落或建立前后联系的功能，应结合上下文加以分析。可标记重复词语，并考察其出现位置及其对主题发展的作用。'
         ],
-        practice: '练习：阅读腓立比书 2:1–4。暂时不要逐节解释，先圈出“若、就、只、各人”等连接或限定表达，再用两三句话说明 1–4 节怎样从共同领受推进到彼此谦卑。',
-        reflection: '我是否常常只记住一句很有力量的话，却没有看见作者为什么在这里说这句话？'
+        practice: '练习：阅读腓立比书 2:1–4，标记“若”“就”“只要”“各人”等连接或限定表达，并以简要文字说明本段如何从共同的属灵领受推进至谦卑待人的劝勉。',
+        reflection: '我是否曾因关注单节经文而忽略其在段落论述中的功能及作者表达该内容的原因？'
       },
       {
         title: '段落边界：作者何时开始、何时结束一个意思',
         focus: '段落结构与主题句',
         time: '20 分钟',
-        objective: '借助主题转换、时间地点变化、称呼变化和论证完成度，判断段落边界。',
+        objective: '依据主题转换、时空变化、叙述对象及论证结构，判断段落的起止范围。',
         content: [
           '圣经原稿没有现代排版的段落标题。现代译本的分段是编辑帮助阅读的建议，应当参考，但不能代替观察。',
           '留意人物、场景、时间、说话对象是否改变；也留意作者是否从叙事转入解释、从命令转入理由，或从一个论点转向另一个论点。',
           '为段落写一个临时标题。标题必须概括整段，而不是只摘录其中最熟悉的一节。若标题只能覆盖一节，可能还没有读完整段。'
         ],
-        practice: '阅读路加福音 15:1–7，为整段写一个不超过 15 字的标题，并指出 1–2 节如何引出耶稣接下来的比喻。',
-        reflection: '我的段落标题有没有把整段的重点说出来？'
+        practice: '阅读路加福音 15:1–7，为整段拟定一个不超过 15 字的主题标题，并说明第 1–2 节如何构成后续比喻的叙事背景。',
+        reflection: '所拟标题是否准确概括了段落的主要内容，而非仅突出其中某一细节？'
       },
       {
         title: '连接词与论证：因为、所以、但是',
         focus: '因果、对比、目的与结果',
         time: '25 分钟',
-        objective: '区分作者陈述的事实、提出的理由、作出的结论和发出的劝勉。',
+        objective: '辨识文本中的事实陈述、理由说明、逻辑结论与伦理劝勉，并分析其相互关系。',
         content: [
           '“因为”通常引出理由，“所以”常引出结论或行动，“但是”标记对比或转折，“为要”提示目的，“若”引入条件。它们不是可以忽略的小词。',
           '读保罗书信尤其要追踪论证链：他先陈述什么福音事实？根据这个事实推出什么结论？最后要求读者怎样生活？',
@@ -74,13 +74,13 @@ const modules: Module[] = [
     number: '02',
     title: '圣经语言与文学：听见作者的表达',
     subtitle: '文体 · 修辞 · 语感',
-    description: '认识叙事、诗歌、智慧文学、先知文学、福音书和书信的不同表达方式。',
+    description: '系统认识叙事、诗歌、智慧文学、先知文学、福音书、书信及启示文学的体裁特征与表达规律。',
     lessons: [
       {
         title: '先辨认文体，再决定怎样读',
         focus: '叙事、诗歌、书信与启示文学',
         time: '25 分钟',
-        objective: '知道不同文体使用不同表达方式，避免把诗歌当说明书、把异象当普通新闻报道。',
+        objective: '说明不同文学体裁的表达特征及相应的阅读原则，避免以不恰当的文体预设解释经文。',
         content: [
           '叙事文学借人物、冲突、场景和情节推进表达；诗歌常借平行句、意象和情感浓缩表达；智慧文学以格言和人生观察引导敬虔生活。',
           '先知文学常把审判、悔改与盼望放在盟约历史中宣告；福音书以耶稣的言行、受死和复活见证祂的身份与使命；书信则针对真实教会处境展开教导与劝勉。',
@@ -93,7 +93,7 @@ const modules: Module[] = [
         title: '平行句、比喻与意象',
         focus: '诗歌语言和修辞',
         time: '25 分钟',
-        objective: '识别同义、反义、递进平行，以及比喻和象征表达。',
+        objective: '识别希伯来诗歌中的同义平行、反义平行与递进平行，并分析比喻及象征性意象的表达功能。',
         content: [
           '希伯来诗歌常用平行句表达思想。第二行可能重复第一行、与第一行形成对照，或把第一行的意思向前推进。',
           '比喻不是装饰。它借熟悉的事物帮助读者理解属灵真理，但解释时要问：这个比喻在当前段落中强调哪一个相似点？不要把比喻的每个细节都无限延伸。',
@@ -106,7 +106,7 @@ const modules: Module[] = [
         title: '和合本语感：关键词、句法与旧式表达',
         focus: '译文阅读与语言观察',
         time: '20 分钟',
-        objective: '学习拆解长句、辨认古典词汇，并把译文转换成清晰的现代汉语而不丢失原意。',
+        objective: '分析和合本译文中的句法结构与历史语言特征，辨识关键词义，并在不改变原意的前提下进行现代汉语释义。',
         content: [
           '和合本的语言带有文言和早期现代汉语的痕迹，庄重、凝练，也常保留原文的句法结构。因此，读者可能认识每个词，却没有立即听见整句话的关系。',
           '遇到长句时，先找主语、谓语和宾语，再找修饰语、条件、原因和结果。把句子暂时改写成现代汉语，是为了理解结构，不是要取代经文。',
@@ -122,13 +122,13 @@ const modules: Module[] = [
     number: '03',
     title: '释经方法：从观察走向解释',
     subtitle: '历史背景 · 文法 · 正典脉络',
-    description: '建立可重复的释经步骤，让解释有证据、有边界，也能与整本圣经对话。',
+    description: '建立结构清晰、证据充分且可重复运用的释经程序，并在具体经文语境与整本圣经的启示脉络之间建立恰当联系。',
     lessons: [
       {
         title: '历史与文化背景：经文最初对谁说',
         focus: '作者、读者、处境与目的',
         time: '30 分钟',
-        objective: '提出背景问题，并区分经文明说、历史资料和合理推断。',
+        objective: '从作者、受众、写作年代及历史处境等方面提出背景问题，并严格区分经文陈述、史料证据与解释性推论。',
         content: [
           '先问作者是谁、最初读者是谁、他们处在怎样的历史处境、作者为何写这段话。背景的作用是照亮经文，不是取代经文。',
           '背景资料必须与具体经文有关。知道一个时代的风俗，不代表这个风俗就是某段经文的中心。',
@@ -141,7 +141,7 @@ const modules: Module[] = [
         title: '文法与关键词：一个词在这里是什么意思',
         focus: '句法、语义与上下文',
         time: '30 分钟',
-        objective: '在上下文中判断词义，不把词典中的所有含义同时带进经文。',
+        objective: '结合上下文、句法结构及作者用语习惯判断关键词在具体语境中的意义，避免词义误用。',
         content: [
           '一个词可能有多个词义，但它在具体句子中通常只承担其中一个意义。上下文、搭配、句法和作者用词习惯共同决定判断。',
           '观察动词的时态、语态、语气和主从句关系时，要避免把语法术语当成自动得出神学结论的捷径。',
@@ -154,7 +154,7 @@ const modules: Module[] = [
         title: '互文与旧约引用：让圣经解释圣经',
         focus: '引用、回声与救赎历史',
         time: '30 分钟',
-        objective: '识别新约引用旧约的方式，并回到旧约原始语境阅读。',
+        objective: '辨识新约对旧约的直接引用、间接呼应及主题承接，并在旧约原有语境中考察其意义。',
         content: [
           '新约作者引用旧约时，可能直接引用一句话，也可能借用旧约的主题、人物、事件或意象。引用的意义不能脱离旧约原段落。',
           '阅读引用时，先找出旧约出处，再读它前后文，问它在原处境中表达什么；然后观察新约作者怎样使用它。',
@@ -169,13 +169,13 @@ const modules: Module[] = [
     number: '04',
     title: '神学整合与实际操练',
     subtitle: '神学 · 应用 · 表达',
-    description: '从正确解释走向合乎福音的应用，并练习清楚、谦卑地表达释经结论。',
+    description: '在忠于经文原意的基础上进行神学综合与当代应用，并以清晰、审慎且符合证据的方式表达释经结论。',
     lessons: [
       {
         title: '从经文到神学：局部与整本圣经',
         focus: '系统神学与圣经神学',
         time: '30 分钟',
-        objective: '区分经文原意、圣经整体主题和系统神学归纳。',
+        objective: '区分具体经文的历史语境与原意、圣经正典中的主题发展，以及系统神学对相关教义的综合归纳。',
         content: [
           '释经先处理这段经文在原处境中的意思，再观察它与整本圣经的关系。不能用一个神学标签跳过经文本身。',
           '圣经神学追踪启示在历史中的展开；系统神学则综合全本圣经关于某个教义的教导。两者相互帮助，却不是同一件事。',
@@ -188,7 +188,7 @@ const modules: Module[] = [
         title: '应用不是随意联想：从当时处境到今天',
         focus: '原意、原则与当代应用',
         time: '25 分钟',
-        objective: '建立从原始读者到今日读者的应用桥梁。',
+        objective: '建立从原初受众及其历史处境到当代信仰实践的解释与应用路径。',
         content: [
           '应用不能只问“这节经文让我想到什么”，还要问“作者要原始读者相信什么、悔改什么、盼望什么、实践什么”。',
           '先找出跨越时代仍然成立的圣经原则，再考虑今日处境与原处境有哪些相同和不同。',
@@ -201,11 +201,11 @@ const modules: Module[] = [
         title: '写出一份有证据的释经摘要',
         focus: '论点、证据、解释与表达',
         time: '35 分钟',
-        objective: '用清晰结构表达经文主旨，并让每个结论都有文本依据。',
+        objective: '按照规范的释经结构陈述经文主旨，并为主要判断提供明确、可核查的文本依据。',
         content: [
           '一份简明释经摘要可以包括：段落主旨、上下文、结构观察、关键词或修辞、历史背景、旧约或新约关联、神学意义和应用。',
           '每个判断都要能回答“你从哪里看出来”。引用经文时给出具体范围；使用背景资料时注明来源；有不确定性时诚实说明。',
-          '好的释经表达不等于术语越多越好。要让没有受过神学训练的读者也能听懂你的论证。'
+          '释经表达应以准确、清晰为原则。专业术语须使用得当，并对必要概念作出说明，使论证能够被不同知识背景的读者理解。'
         ],
         practice: '选择一段 5–10 节的经文，按本课结构写 300–500 字释经摘要。至少列出三处文本证据，并标明一项你仍不确定的问题。',
         reflection: '读者能否沿着我的证据，理解我为什么得出这个结论？'
@@ -219,18 +219,18 @@ const modules: Module[] = [
 
 type LessonScripture = { reference: string; context: string; text: string }
 const lessonScriptures: Record<string, LessonScripture> = {
-  '0-0': { reference:'腓立比书 2:1–4', context:'本课核心经文 · 和合本', text:'所以在基督里若有什么劝勉，爱心有什么安慰，圣灵有什么交通，心中有什么慈悲怜悯，你们就要意念相同，爱心相同，有一样的心思，有一样的意念。凡事不可结党，不可贪图虚浮的荣耀；只要存心谦卑，各人看别人比自己强。各人不要单顾自己的事，也要顾别人的事。' },
-  '0-1': { reference:'路加福音 15:1–7', context:'本课核心经文 · 和合本', text:'众税吏和罪人都挨近耶稣，要听他讲道。法利赛人和文士私下议论说：“这个人接待罪人，又同他们吃饭。”耶稣就用比喻说：“你们中间谁有一百只羊失去一只，不把这九十九只撇在旷野，去找那失去的羊，直到找着呢？找着了，就欢欢喜喜地扛在肩上，回到家里，就请朋友邻舍来，对他们说：‘我失去的羊已经找着了，你们和我一同欢喜吧！’我告诉你们，一个罪人悔改，在天上也要这样为他欢喜，较比为九十九个不用悔改的义人欢喜更大。”' },
-  '0-2': { reference:'以弗所书 2:8–10', context:'本课核心经文 · 和合本', text:'你们得救是本乎恩，也因着信；这并不是出于自己，乃是神所赐的；也不是出于行为，免得有人自夸。我们原是他的工作，在基督耶稣里造成的，为要叫我们行善，就是神所预备叫我们行的。' },
-  '1-0': { reference:'诗篇 23:1–4；罗马书 8:1–4', context:'文体比较 · 和合本', text:'耶和华是我的牧者，我必不至缺乏。他使我躺卧在青草地上，领我在可安歇的水边。他使我的灵魂苏醒，为自己的名引导我走义路。我虽然行过死荫的幽谷，也不怕遭害，因为你与我同在；你的杖，你的竿，都安慰我。\n\n如今，那些在基督耶稣里的就不定罪了。因为赐生命圣灵的律，在基督耶稣里释放了我，使我脱离罪和死的律了。' },
-  '1-1': { reference:'诗篇 1:1–3', context:'本课核心经文 · 和合本', text:'不从恶人的计谋，不站罪人的道路，不坐亵慢人的座位，惟喜爱耶和华的律法，昼夜思想，这人便为有福！他要像一棵树栽在溪水旁，按时候结果子，叶子也不枯干。凡他所做的尽都顺利。' },
-  '1-2': { reference:'希伯来书 6:4–6', context:'和合本原文阅读 · 请先观察句法', text:'论到那些已经蒙了光照、尝过天恩的滋味、又于圣灵有分，并尝过神善道的滋味、觉悟来世权能的人，若是离弃道理，就不能叫他们从新懊悔了。因为他们把神的儿子重钉十字架，明明地羞辱他。' },
-  '2-0': { reference:'腓立比书 1:3–6', context:'本课核心经文 · 和合本', text:'我每逢想念你们，就感谢我的神；每逢为你们众人祈求的时候，常是欢欢喜喜地祈求。因为从头一天直到如今，你们是同心合意地兴旺福音。我深信那在你们心里动了善工的，必成全这工，直到耶稣基督的日子。' },
-  '2-1': { reference:'约翰福音 15:4–8', context:'本课核心经文 · 和合本', text:'你们要常在我里面，我也常在你们里面。枝子若不常在葡萄树上，自己就不能结果子；你们若不常在我里面，也是这样。我是葡萄树，你们是枝子。常在我里面的，我也常在他里面，这人就多结果子；因为离了我，你们就不能做什么。人若不常在我里面，就像枝子丢在外面枯干，人拾起来，扔在火里烧了。你们若常在我里面，我的话也常在你们里面；凡你们所愿意的，祈求，就给你们成就。你们多结果子，我父就因此得荣耀，你们也就是我的门徒了。' },
+  '0-0': { reference:'腓立比书 2:1–4', context:'指定阅读经文 · 和合本', text:'所以在基督里若有什么劝勉，爱心有什么安慰，圣灵有什么交通，心中有什么慈悲怜悯，你们就要意念相同，爱心相同，有一样的心思，有一样的意念。凡事不可结党，不可贪图虚浮的荣耀；只要存心谦卑，各人看别人比自己强。各人不要单顾自己的事，也要顾别人的事。' },
+  '0-1': { reference:'路加福音 15:1–7', context:'指定阅读经文 · 和合本', text:'众税吏和罪人都挨近耶稣，要听他讲道。法利赛人和文士私下议论说：“这个人接待罪人，又同他们吃饭。”耶稣就用比喻说：“你们中间谁有一百只羊失去一只，不把这九十九只撇在旷野，去找那失去的羊，直到找着呢？找着了，就欢欢喜喜地扛在肩上，回到家里，就请朋友邻舍来，对他们说：‘我失去的羊已经找着了，你们和我一同欢喜吧！’我告诉你们，一个罪人悔改，在天上也要这样为他欢喜，较比为九十九个不用悔改的义人欢喜更大。”' },
+  '0-2': { reference:'以弗所书 2:8–10', context:'指定阅读经文 · 和合本', text:'你们得救是本乎恩，也因着信；这并不是出于自己，乃是神所赐的；也不是出于行为，免得有人自夸。我们原是他的工作，在基督耶稣里造成的，为要叫我们行善，就是神所预备叫我们行的。' },
+  '1-0': { reference:'诗篇 23:1–4；罗马书 8:1–4', context:'指定阅读经文 · 和合本', text:'耶和华是我的牧者，我必不至缺乏。他使我躺卧在青草地上，领我在可安歇的水边。他使我的灵魂苏醒，为自己的名引导我走义路。我虽然行过死荫的幽谷，也不怕遭害，因为你与我同在；你的杖，你的竿，都安慰我。\n\n如今，那些在基督耶稣里的就不定罪了。因为赐生命圣灵的律，在基督耶稣里释放了我，使我脱离罪和死的律了。' },
+  '1-1': { reference:'诗篇 1:1–3', context:'指定阅读经文 · 和合本', text:'不从恶人的计谋，不站罪人的道路，不坐亵慢人的座位，惟喜爱耶和华的律法，昼夜思想，这人便为有福！他要像一棵树栽在溪水旁，按时候结果子，叶子也不枯干。凡他所做的尽都顺利。' },
+  '1-2': { reference:'希伯来书 6:4–6', context:'指定阅读经文 · 和合本', text:'论到那些已经蒙了光照、尝过天恩的滋味、又于圣灵有分，并尝过神善道的滋味、觉悟来世权能的人，若是离弃道理，就不能叫他们从新懊悔了。因为他们把神的儿子重钉十字架，明明地羞辱他。' },
+  '2-0': { reference:'腓立比书 1:3–6', context:'指定阅读经文 · 和合本', text:'我每逢想念你们，就感谢我的神；每逢为你们众人祈求的时候，常是欢欢喜喜地祈求。因为从头一天直到如今，你们是同心合意地兴旺福音。我深信那在你们心里动了善工的，必成全这工，直到耶稣基督的日子。' },
+  '2-1': { reference:'约翰福音 15:4–8', context:'指定阅读经文 · 和合本', text:'你们要常在我里面，我也常在你们里面。枝子若不常在葡萄树上，自己就不能结果子；你们若不常在我里面，也是这样。我是葡萄树，你们是枝子。常在我里面的，我也常在他里面，这人就多结果子；因为离了我，你们就不能做什么。人若不常在我里面，就像枝子丢在外面枯干，人拾起来，扔在火里烧了。你们若常在我里面，我的话也常在你们里面；凡你们所愿意的，祈求，就给你们成就。你们多结果子，我父就因此得荣耀，你们也就是我的门徒了。' },
   '2-2': { reference:'路加福音 4:18–21；以赛亚书 61:1–2', context:'新约引用旧约 · 和合本', text:'主的灵在我身上，因为他用膏膏我，叫我传福音给贫穷的人；差遣我报告：被掳的得释放，瞎眼的得看见，叫那受压制的得自由，报告神悦纳人的禧年。于是把书卷起来，交还执事，就坐下。会堂里的人都定睛看他。他就对他们说：“今天这经应验在你们耳中了。”\n\n主耶和华的灵在我身上；因为耶和华用膏膏我，叫我传好信息给谦卑的人，差遣我医好伤心的人，报告被掳的得释放，被囚的出监牢；报告耶和华的恩年，和我们神报仇的日子；安慰一切悲哀的人。' },
   '3-0': { reference:'以弗所书 2:8–10；雅各书 2:17–18', context:'神学整合 · 和合本', text:'你们得救是本乎恩，也因着信；这并不是出于自己，乃是神所赐的；也不是出于行为，免得有人自夸。我们原是他的工作，在基督耶稣里造成的，为要叫我们行善，就是神所预备叫我们行的。\n\n这样，信心若没有行为就是死的。必有人说：“你有信心，我有行为；你将你没有行为的信心指给我看，我便借着我的行为，将我的信心指给你看。”' },
-  '3-1': { reference:'路加福音 10:30–37', context:'本课核心经文 · 和合本', text:'耶稣回答说：“有一个人从耶路撒冷下耶利哥去，落在强盗手中。他们剥去他的衣裳，把他打个半死，就丢下他走了。偶然有一个祭司从这条路下来，看见他就从那边过去了。又有一个利未人来到这地方，看见他，也照样从那边过去了。惟有一个撒马利亚人行路来到那里，看见他就动了慈心，上前用油和酒倒在他的伤处，包裹好了，扶他骑上自己的牲口，带到店里去照应他。第二天拿出二钱银子来，交给店主说：‘你且照应他；此外所费用的，我回来必还你。’你想，这三个人哪一个是落在强盗手中的邻舍呢？”他说：“是怜悯他的。”耶稣说：“你去照样行吧。”' },
-  '3-2': { reference:'提摩太后书 3:16–17', context:'本课核心经文 · 和合本', text:'圣经都是神所默示的（或作“凡神所默示的圣经”），于教训、督责、使人归正、教导人学义都是有益的，叫属神的人得以完全，预备行各样的善事。' }
+  '3-1': { reference:'路加福音 10:30–37', context:'指定阅读经文 · 和合本', text:'耶稣回答说：“有一个人从耶路撒冷下耶利哥去，落在强盗手中。他们剥去他的衣裳，把他打个半死，就丢下他走了。偶然有一个祭司从这条路下来，看见他就从那边过去了。又有一个利未人来到这地方，看见他，也照样从那边过去了。惟有一个撒马利亚人行路来到那里，看见他就动了慈心，上前用油和酒倒在他的伤处，包裹好了，扶他骑上自己的牲口，带到店里去照应他。第二天拿出二钱银子来，交给店主说：‘你且照应他；此外所费用的，我回来必还你。’你想，这三个人哪一个是落在强盗手中的邻舍呢？”他说：“是怜悯他的。”耶稣说：“你去照样行吧。”' },
+  '3-2': { reference:'提摩太后书 3:16–17', context:'指定阅读经文 · 和合本', text:'圣经都是神所默示的（或作“凡神所默示的圣经”），于教训、督责、使人归正、教导人学义都是有益的，叫属神的人得以完全，预备行各样的善事。' }
 }
 
 type PracticeTask = {
@@ -464,11 +464,11 @@ export default function InterpretationTrainingPage() {
           <Link to="/" className="training-back"><ArrowLeft size={15} /> 返回首页</Link>
           <div className="training-kicker"><GraduationCap size={16} /> SCRIPTURE JOURNEY · DIGITAL SEMINARY</div>
           <h1>圣经语言、文学与释经方法</h1>
-          <p className="training-lead">从读懂一句话，到读懂一整段经文；从观察作者的表达，到有根据地解释、整合与应用。</p>
+          <p className="training-lead">从读懂一句话，到读懂一整段经文；本课程围绕圣经文本的语言特征、文学体裁与释经原则展开，依次训练文本观察、语境分析、历史背景考察、正典关联、神学综合及当代应用等基本能力。</p>
           <div className="training-meta">
             <span><BookOpen size={15} /> 4 个单元 · 12 课</span>
             <span><Clock3 size={15} /> 每课约 20–35 分钟</span>
-            <span><PenLine size={15} /> 阅读、观察、练习、反思</span>
+            <span><PenLine size={15} /> 文本研读、结构分析、方法训练与学习评估</span>
           </div>
         </div>
       </section>
@@ -478,7 +478,7 @@ export default function InterpretationTrainingPage() {
           <div>
             <span className="training-overline">LEARNING PATH</span>
             <h2>训练目标</h2>
-            <p>这不是要你重新从零读圣经，也不是要用学术术语取代灵修。十几年的阅读积累仍然是基础；现在要做的是补上语言、文学和释经方法的工具，让你已经读过的经文逐渐呈现出前后连贯的声音。</p>
+            <p>本课程旨在帮助学习者在既有圣经阅读与属灵操练的基础上，系统建立圣经语言、文学与释经方法方面的基础知识。课程不以重新学习圣经基础内容为主要目标，也不以学术理论取代信仰实践，而是通过对文本语言、文学体裁、历史文化背景及释经原则的研习，提升对经文语境、文本结构与核心信息的理解能力。学习者将循序掌握文本观察、语境分析、释经论证与神学综合等基本方法，并在尊重经文原意的前提下，建立具体经文与整本圣经信息之间的联系。</p>
           </div>
           <div className="training-principles">
             <div><strong>01</strong><span>先观察，再解释</span></div>
@@ -527,20 +527,20 @@ export default function InterpretationTrainingPage() {
             <article className="training-lesson-panel">
               <div className="lesson-panel-heading">
                 <div><span className="training-overline">LESSON {currentModule.number}.{String(activeLesson + 1).padStart(2, '0')}</span><h3>{currentLesson.title}</h3></div>
-                <button className="lesson-close" onClick={() => setShowLesson(false)}><ChevronDown size={17} /> 收起课程</button>
+                <button className="lesson-close" onClick={() => setShowLesson(false)}><ChevronDown size={17} /> 收起本课内容</button>
               </div>
-              <div className="lesson-objective"><Lightbulb size={19} /><div><strong>本课目标</strong><p>{currentLesson.objective}</p></div></div>
+              <div className="lesson-objective"><Lightbulb size={19} /><div><strong>学习目标</strong><p>{currentLesson.objective}</p></div></div>
               <section className="lesson-scripture" aria-label="本课和合本经文">
                 <div className="lesson-scripture-heading"><BookOpen size={17}/><div><span>READ THE SCRIPTURE · 和合本</span><strong>{lessonScriptures[lessonKey].reference}</strong></div></div>
                 <p>{lessonScriptures[lessonKey].text}</p>
-                <small>{lessonScriptures[lessonKey].context} · 建议先完整朗读，再开始观察和练习。</small>
+                <small>{lessonScriptures[lessonKey].context} · 建议先通读经文，再进行文本观察与释经练习。</small>
               </section>
               <div className="lesson-content">
                 {currentLesson.content.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
               </div>
-              <div className="lesson-practice"><span>练习 · TRY IT</span><p>{currentLesson.practice}</p></div>
+              <div className="lesson-practice"><span>课后练习</span><p>{currentLesson.practice}</p></div>
               <section className="lesson-quiz" aria-labelledby="lesson-quiz-title">
-                <div className="lesson-quiz-heading"><span>随堂测验 · QUICK CHECK</span><small>单选题 · 检验本课核心概念</small></div>
+                <div className="lesson-quiz-heading"><span>随堂测验</span><small>单项选择 · 检验本课核心知识与方法</small></div>
                 <h4 id="lesson-quiz-title">{currentQuiz.question}</h4>
                 <div className="lesson-quiz-options">
                   {currentQuiz.options.map((option, index) => (
@@ -554,7 +554,7 @@ export default function InterpretationTrainingPage() {
                   <button className="quiz-submit" onClick={submitQuiz} disabled={quizAnswers[lessonKey] === undefined}>提交答案</button>
                 ) : (
                   <div className={quizIsCorrect ? 'quiz-feedback correct' : 'quiz-feedback incorrect'}>
-                    <strong>{quizIsCorrect ? '回答正确' : '再理解一下'}</strong>
+                    <strong>{quizIsCorrect ? '回答正确' : '请重新核对相关概念'}</strong>
                     <p>{currentQuiz.explanation}</p>
                     {!quizIsCorrect && <button onClick={() => toggleError(lessonKey)}>{errorNotebook.includes(lessonKey) ? '已加入复习本 · 移除' : '加入错题复习本'}</button>}
                     <button onClick={() => setQuizSubmitted((items) => items.filter((item) => item !== lessonKey))}>重新作答</button>
@@ -564,7 +564,7 @@ export default function InterpretationTrainingPage() {
 
               <section className="lesson-practice-lab">
                 <div className="practice-lab-heading">
-                  <div><span className="training-overline">FIELD PRACTICE · APPLY</span><h4>本课实战训练</h4><p>每课三种不同形式：填空检验概念、简答训练观察与推理、情境判断检验方法。共 36 道新增练习。</p></div>
+                  <div><span className="training-overline">FIELD PRACTICE · APPLY</span><h4>本课综合练习</h4><p>每课设置多种题型，包括概念填空、文本观察、简答分析及释经情境判断，以评估概念理解、证据辨识与方法运用能力。全课程共设 36 道练习。</p></div>
                   <span className="practice-count">{practiceTasks[lessonKey].filter(task => taskSubmitted.includes(`${lessonKey}-${task.id}`)).length} / 3 已完成</span>
                 </div>
                 <div className="practice-task-list">
@@ -574,23 +574,23 @@ export default function InterpretationTrainingPage() {
                     const value = taskAnswers[taskKey] || ''
                     const isCorrect = task.type === 'short' ? null : value.trim().toLowerCase().replace(/[。！？\s]/g, '') === (task.answer || '').toLowerCase().replace(/[。！？\s]/g, '')
                     return <article className="practice-task" key={task.id}>
-                      <div className="practice-task-top"><span>练习 {taskIndex + 1} · {task.type === 'fill' ? '填空题' : task.type === 'short' ? '简答题' : '情境判断'}</span><span>{submitted ? '已提交' : '待完成'}</span></div>
+                      <div className="practice-task-top"><span>练习 {taskIndex + 1} · {task.type === 'fill' ? '填空题' : task.type === 'short' ? '简答题' : '情境判断'}</span><span>{submitted ? '已提交' : '尚未提交'}</span></div>
                       <h5>{task.title}</h5>
                       <p>{task.prompt}</p>
                       {task.type === 'select' ? <div className="practice-select-options">{task.options?.map(option => <label key={option} className={value === option ? 'practice-select-option selected' : 'practice-select-option'}><input type="radio" name={taskKey} value={option} checked={value === option} disabled={submitted} onChange={() => setTaskAnswers(items => ({...items, [taskKey]: option}))}/>{option}</label>)}</div> :
-                        <input className="practice-task-input" value={value} disabled={submitted} placeholder={task.placeholder || '输入你的答案'} onChange={event => setTaskAnswers(items => ({...items, [taskKey]: event.target.value}))} />}
-                      {!submitted ? <button className="practice-task-submit" disabled={!value.trim()} onClick={() => setTaskSubmitted(items => [...items, taskKey])}>提交本题</button> :
+                        <input className="practice-task-input" value={value} disabled={submitted} placeholder={task.placeholder || '请输入答案'} onChange={event => setTaskAnswers(items => ({...items, [taskKey]: event.target.value}))} />}
+                      {!submitted ? <button className="practice-task-submit" disabled={!value.trim()} onClick={() => setTaskSubmitted(items => [...items, taskKey])}>提交答案</button> :
                         <div className={isCorrect === null ? 'practice-task-feedback open' : isCorrect ? 'practice-task-feedback good' : 'practice-task-feedback review'}>
-                          <strong>{isCorrect === null ? '参考思路' : isCorrect ? '回答正确' : '再核对一下'}</strong>
+                          <strong>{isCorrect === null ? '参考分析' : isCorrect ? '回答正确' : '建议复核'}</strong>
                           <p><b>参考答案：</b>{task.reference}</p><p>{task.explanation}</p>
                         </div>}
                     </article>
                   })}
                 </div>
               </section>
-              <div className="lesson-reflection"><span>反思 · REFLECT</span><p>{currentLesson.reflection}</p></div>
+              <div className="lesson-reflection"><span>学习反思</span><p>{currentLesson.reflection}</p></div>
               <div className="lesson-actions">
-                <button className={isComplete ? 'lesson-complete done' : 'lesson-complete'} onClick={toggleComplete}>{isComplete ? <CheckCircle2 size={17} /> : <BookOpen size={17} />}{isComplete ? '已标记完成' : '标记本课完成'}</button>
+                <button className={isComplete ? 'lesson-complete done' : 'lesson-complete'} onClick={toggleComplete}>{isComplete ? <CheckCircle2 size={17} /> : <BookOpen size={17} />}{isComplete ? '已完成' : '标记课程完成'}</button>
                 <button className="lesson-next" onClick={() => { if (activeLesson < currentModule.lessons.length - 1) setActiveLesson(activeLesson + 1); else if (activeModule < modules.length - 1) { setActiveModule(activeModule + 1); setActiveLesson(0) } else setShowLesson(false) }}>下一课 <ArrowRight size={16} /></button>
               </div>
             </article>
@@ -598,8 +598,8 @@ export default function InterpretationTrainingPage() {
 
           <section className="training-workbench">
             <div className="workbench-heading">
-              <div><span className="training-overline">YOUR STUDY RECORD</span><h2>学习档案</h2><p>学习进度、练习草稿和复习记录保存在当前浏览器中。</p></div>
-              <div className="learning-score"><strong>{learningScore}</strong><span>学习指数 / 100</span></div>
+              <div><span className="training-overline">YOUR STUDY RECORD</span><h2>学习档案</h2><p>课程进度、练习草稿及复习记录保存在当前浏览器。</p></div>
+              <div className="learning-score"><strong>{learningScore}</strong><span>综合学习得分 / 100</span></div>
             </div>
             <div className="learning-stats">
               <div><strong>{completed.length}<small>/12</small></strong><span>已完成课程</span></div>
@@ -609,33 +609,33 @@ export default function InterpretationTrainingPage() {
             </div>
             <div className="workbench-columns">
               <div className="workbench-card">
-                <div className="workbench-card-title"><PenLine size={18}/><div><strong>释经写作练习</strong><small>LESSON {currentModule.number}.{String(activeLesson + 1).padStart(2, '0')}</small></div></div>
+                <div className="workbench-card-title"><PenLine size={18}/><div><strong>释经分析写作</strong><small>LESSON {currentModule.number}.{String(activeLesson + 1).padStart(2, '0')}</small></div></div>
                 <p className="workbench-prompt">{currentLesson.practice}</p>
-                <label className="practice-label" htmlFor="practice-answer">你的观察与释经分析</label>
-                <textarea id="practice-answer" value={practiceDrafts[lessonKey] || ''} onChange={(event) => setPracticeDrafts((items) => ({ ...items, [lessonKey]: event.target.value }))} placeholder="写下你的观察：段落结构、文本证据、解释过程、仍然不确定的问题……" rows={7}/>
-                <div className="practice-footer"><span>{(practiceDrafts[lessonKey] || '').trim().length} 字符 · 自动保存草稿</span><button onClick={savePractice} disabled={!(practiceDrafts[lessonKey] || '').trim()}>保存练习</button></div>
-                <div className="ai-grading-notice"><strong>AI 释经批改 · 安全接入准备中</strong><p>目前先保存你的原始分析。AI 批改需要先接入个人登录与服务端身份验证，避免把模型密钥暴露在浏览器或让公开接口被滥用。完成安全接入后，会按文本证据、上下文、推理逻辑、神学准确性四项反馈。</p></div>
+                <label className="practice-label" htmlFor="practice-answer">文本观察与释经分析</label>
+                <textarea id="practice-answer" value={practiceDrafts[lessonKey] || ''} onChange={(event) => setPracticeDrafts((items) => ({ ...items, [lessonKey]: event.target.value }))} placeholder="请记录段落结构、文本证据、解释过程及尚待查证的问题。" rows={7}/>
+                <div className="practice-footer"><span>{(practiceDrafts[lessonKey] || '').trim().length} 字符 · 草稿自动保存</span><button onClick={savePractice} disabled={!(practiceDrafts[lessonKey] || '').trim()}>保存练习</button></div>
+                <div className="ai-grading-notice"><strong>AI 释经评阅 · 功能接入准备中</strong><p>现阶段系统仅提供释经分析草稿的保存功能。AI 评阅功能须在完成用户身份验证及服务端密钥管理后启用，以确保接口与凭证安全。功能启用后，将从文本证据、上下文处理、推理过程及神学准确性等维度提供反馈。</p></div>
               </div>
               <div className="workbench-card">
-                <div className="workbench-card-title"><BookOpen size={18}/><div><strong>错题与反思本</strong><small>REVIEW NOTEBOOK</small></div></div>
-                <p className="workbench-hint">答错的题目可以加入复习本；也可以为当前课程记录自己的疑问。</p>
+                <div className="workbench-card-title"><BookOpen size={18}/><div><strong>错题与学习记录</strong><small>REVIEW NOTEBOOK</small></div></div>
+                <p className="workbench-hint">可将答错题目加入复习清单，并记录本课尚待澄清的问题及后续查考事项。</p>
                 {errorNotebook.length ? <div className="error-list">{errorNotebook.map((key) => {
                   const q = lessonQuizzes[key]
                   return q ? <div className="error-item" key={key}><span>{modules[Number(key.split('-')[0])]?.lessons[Number(key.split('-')[1])]?.title}</span><p>{q.question}</p><button onClick={() => toggleError(key)}>移出复习本</button></div> : null
-                })}</div> : <div className="empty-notebook">尚未添加错题。测验答错后可将题目加入这里。</div>}
-                <label className="practice-label" htmlFor="reflection-note">本课疑问 / 反思</label>
-                <textarea id="reflection-note" rows={4} value={reflectionNotes[lessonKey] || ''} onChange={(event) => setReflectionNotes((items) => ({ ...items, [lessonKey]: event.target.value }))} placeholder="记录你还没有想通的地方，或下次需要查考的经文……"/>
-                <span className="autosave-note">反思内容自动保存在当前浏览器</span>
+                })}</div> : <div className="empty-notebook">当前尚无待复习题目。测验作答后，可将需要进一步理解的题目加入此处。</div>}
+                <label className="practice-label" htmlFor="reflection-note">学习问题与反思记录</label>
+                <textarea id="reflection-note" rows={4} value={reflectionNotes[lessonKey] || ''} onChange={(event) => setReflectionNotes((items) => ({ ...items, [lessonKey]: event.target.value }))} placeholder="记录尚待解决的问题，或列出后续需要查考的经文与资料。"/>
+                <span className="autosave-note">反思记录自动保存在当前浏览器</span>
               </div>
             </div>
             <div className="unit-exams">
-              <div className="unit-exams-heading"><div><span className="training-overline">UNIT ASSESSMENT</span><h3>单元综合考试</h3><p>每个单元三道综合题，检验你是否能把方法运用到新的问题上。</p></div><span className="exam-progress">{totalExamAttempts} / 4 已完成</span></div>
+              <div className="unit-exams-heading"><div><span className="training-overline">UNIT ASSESSMENT</span><h3>单元综合评估</h3><p>每个单元设有三道综合评估题，重点考查释经原则的理解程度及其在新文本情境中的迁移运用能力。</p></div><span className="exam-progress">{totalExamAttempts} / 4 已完成</span></div>
               <div className="exam-tabs">{unitExams.map((_, index) => <button key={index} className={activeExam === index ? 'exam-tab active' : 'exam-tab'} onClick={() => setActiveExam(activeExam === index ? null : index)}>单元 {index + 1}{examResults[String(index)] ? <CheckCircle2 size={14}/> : null}</button>)}</div>
               {activeExam !== null && <div className="exam-panel">
                 {unitExams[activeExam].map((question, questionIndex) => <div className="exam-question" key={question.question}>
                   <h4>{questionIndex + 1}. {question.question}</h4>
                   <div className="exam-options">{question.options.map((option, optionIndex) => <label key={option} className="exam-option"><input type="radio" name={`exam-${activeExam}-${questionIndex}`} checked={examAnswers[String(activeExam)]?.[questionIndex] === optionIndex} disabled={Boolean(examResults[String(activeExam)])} onChange={() => setExamAnswers((items) => ({ ...items, [String(activeExam)]: { ...(items[String(activeExam)] || {}), [questionIndex]: optionIndex } }))}/>{String.fromCharCode(65 + optionIndex)}. {option}</label>)}</div>
-                  {examResults[String(activeExam)] && <p className={examAnswers[String(activeExam)]?.[questionIndex] === question.answer ? 'exam-explanation good' : 'exam-explanation'}>{examAnswers[String(activeExam)]?.[questionIndex] === question.answer ? '回答正确。' : `正确答案：${String.fromCharCode(65 + question.answer)}。 `}{question.explanation}</p>}
+                  {examResults[String(activeExam)] && <p className={examAnswers[String(activeExam)]?.[questionIndex] === question.answer ? 'exam-explanation good' : 'exam-explanation'}>{examAnswers[String(activeExam)]?.[questionIndex] === question.answer ? '答案正确。' : `正确答案：${String.fromCharCode(65 + question.answer)}。 `}{question.explanation}</p>}
                 </div>)}
                 {!examResults[String(activeExam)] ? <button className="exam-submit" disabled={Object.keys(examAnswers[String(activeExam)] || {}).length !== 3} onClick={() => submitExam(activeExam)}>提交单元考试</button> : <div className="exam-result">本单元成绩：{examResults[String(activeExam)].score} / 3 · {examResults[String(activeExam)].score >= 2 ? '达标' : '建议复习后再做'}</div>}
               </div>}
@@ -647,15 +647,15 @@ export default function InterpretationTrainingPage() {
       <section className="training-method">
         <div className="container">
           <span className="training-overline">A REPEATABLE METHOD</span>
-          <h2>每次读经，都练习这六步</h2>
+          <h2>释经的基本程序</h2>
           <div className="method-grid">
             {[
-              ['01', '读', '先完整读一遍，不急着查资料。'],
-              ['02', '观察', '标记重复词、连接词、人物与转折。'],
-              ['03', '划分', '找出段落边界和思想结构。'],
-              ['04', '解释', '结合上下文、文体和历史处境。'],
-              ['05', '整合', '联系整本圣经与福音核心。'],
-              ['06', '应用', '从原意出发，回应今天的信仰生活。']
+              ['01', '读', '通读完整段经文，初步掌握文本内容与整体脉络。'],
+              ['02', '观察', '标记重复词语、连接表达、人物关系及情节或论述转折。'],
+              ['03', '划分', '判断段落范围，分析文本结构与论述层次。'],
+              ['04', '解释', '结合上下文、文学体裁及相关历史文化背景进行解释。'],
+              ['05', '整合', '考察经文与正典整体主题及福音信息之间的关系。'],
+              ['06', '应用', '在尊重经文原意的基础上，提出合宜的当代信仰实践。']
             ].map(([number, title, description]) => <div className="method-card" key={number}><span>{number}</span><strong>{title}</strong><p>{description}</p></div>)}
           </div>
         </div>
