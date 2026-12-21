@@ -237,6 +237,31 @@ const lessonQuizzes: Record<string, LessonQuiz> = {
   '3-2': { question: '一份有证据的释经摘要，最重要的质量标准是什么？', options: ['使用尽可能多的神学术语', '结论能由清楚的经文证据支持，并诚实标出不确定处', '只写个人感受', '不需要说明上下文'], answer: 1, explanation: '释经表达要让读者看见论点如何从文本证据得出；不确定之处应明确标注。' }
 }
 
+
+type ExamQuestion = { question: string; options: string[]; answer: number; explanation: string }
+const unitExams: ExamQuestion[][] = [
+  [
+    { question: '一段经文的主旨应当怎样确定？', options: ['选最熟悉的一节', '综合段落结构、重复词和论证推进', '先决定应用再找证据', '只看现代小标题'], answer: 1, explanation: '主旨应覆盖整段，并能解释文本中的主要线索。' },
+    { question: '“所以”在书信论证中通常提示什么？', options: ['新的作者', '结论或行动回应', '时间地点变化', '诗歌平行句'], answer: 1, explanation: '“所以”常把前面的事实或理由连接到结论、劝勉。' },
+    { question: '如果一个段落标题只能概括其中一节，最可能说明什么？', options: ['标题一定正确', '还没有充分观察整段', '经文不需要分段', '每节经文都互不相关'], answer: 1, explanation: '段落标题应尽量覆盖整段的中心，而不是只抓住一句。' }
+  ],
+  [
+    { question: '读启示文学中的象征，最可靠的起点是什么？', options: ['猜测现代事件', '查看上下文及圣经内部意象', '把所有细节逐一寓意化', '忽略文体'], answer: 1, explanation: '象征需要在文学语境和圣经内部脉络中解释。' },
+    { question: '解释比喻时应当避免什么？', options: ['寻找主要相似点', '观察上下文', '把每个细节都无限延伸成教义', '比较段落主题'], answer: 2, explanation: '比喻通常强调特定相似点，不能任意扩展。' },
+    { question: '和合本长句难懂时，第一步适合做什么？', options: ['直接跳过', '先拆句法和逻辑关系', '先写个人感受', '只查单个词典'], answer: 1, explanation: '先辨认主干、修饰、条件、原因和结果，再复述整句。' }
+  ],
+  [
+    { question: '历史背景资料在释经中的作用是什么？', options: ['取代经文本身', '帮助照亮原始处境，但不能凌驾经文', '把推测变成事实', '只用于增加术语'], answer: 1, explanation: '背景是辅助证据，应区分经文明说、可靠资料和推论。' },
+    { question: '一个原文词有多个词义，如何判断当前含义？', options: ['全部含义都放进去', '选择最少见的含义', '结合上下文、搭配和句法', '只看词根'], answer: 2, explanation: '词典列出可能性，具体语境决定本处含义。' },
+    { question: '研究新约引用旧约，应该先做什么？', options: ['先套用今天的事件', '回到旧约引用原段落及上下文', '只看新约小标题', '只比较标点'], answer: 1, explanation: '先理解旧约原处境，再观察新约作者如何引用和应用。' }
+  ],
+  [
+    { question: '圣经神学主要关注什么？', options: ['只整理主题词', '追踪启示在救赎历史中的展开', '取代释经', '只研究新约'], answer: 1, explanation: '圣经神学追踪圣经启示在历史中的发展与关联。' },
+    { question: '从经文走向应用的正确次序是什么？', options: ['先想应用再找经文', '确认原意、提炼原则、考虑今日处境', '只复述古代文化', '只讲道德要求'], answer: 1, explanation: '应用应从文本原意生长出来，并谨慎处理处境差异。' },
+    { question: '一份可靠的释经摘要必须具备什么？', options: ['大量术语', '清楚论点、具体经文证据及诚实的不确定性', '只有个人感受', '无需上下文'], answer: 1, explanation: '读者应能沿着文本证据理解结论如何得出。' }
+  ]
+]
+
 export default function InterpretationTrainingPage() {
   const [activeModule, setActiveModule] = useState(0)
   const [activeLesson, setActiveLesson] = useState(0)
@@ -251,9 +276,36 @@ export default function InterpretationTrainingPage() {
     try { return JSON.parse(localStorage.getItem('scripture-journey:training:quiz-submitted') || '[]') as string[] } catch { return [] }
   })
 
+  const [practiceDrafts, setPracticeDrafts] = useState<Record<string, string>>(() => {
+    try { return JSON.parse(localStorage.getItem('scripture-journey:training:practice-drafts') || '{}') as Record<string, string> } catch { return {} }
+  })
+  const [practiceSaved, setPracticeSaved] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem('scripture-journey:training:practice-saved') || '[]') as string[] } catch { return [] }
+  })
+  const [reflectionNotes, setReflectionNotes] = useState<Record<string, string>>(() => {
+    try { return JSON.parse(localStorage.getItem('scripture-journey:training:reflection-notes') || '{}') as Record<string, string> } catch { return {} }
+  })
+  const [errorNotebook, setErrorNotebook] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem('scripture-journey:training:error-notebook') || '[]') as string[] } catch { return [] }
+  })
+  const [examAnswers, setExamAnswers] = useState<Record<string, Record<number, number>>>(() => {
+    try { return JSON.parse(localStorage.getItem('scripture-journey:training:exam-answers') || '{}') as Record<string, Record<number, number>> } catch { return {} }
+  })
+  const [examResults, setExamResults] = useState<Record<string, { score: number; submittedAt: string }>>(() => {
+    try { return JSON.parse(localStorage.getItem('scripture-journey:training:exam-results') || '{}') as Record<string, { score: number; submittedAt: string }> } catch { return {} }
+  })
+  const [activeExam, setActiveExam] = useState<number | null>(null)
+
+
   useEffect(() => { localStorage.setItem('scripture-journey:training:completed', JSON.stringify(completed)) }, [completed])
   useEffect(() => { localStorage.setItem('scripture-journey:training:quiz-answers', JSON.stringify(quizAnswers)) }, [quizAnswers])
   useEffect(() => { localStorage.setItem('scripture-journey:training:quiz-submitted', JSON.stringify(quizSubmitted)) }, [quizSubmitted])
+  useEffect(() => { localStorage.setItem('scripture-journey:training:practice-drafts', JSON.stringify(practiceDrafts)) }, [practiceDrafts])
+  useEffect(() => { localStorage.setItem('scripture-journey:training:practice-saved', JSON.stringify(practiceSaved)) }, [practiceSaved])
+  useEffect(() => { localStorage.setItem('scripture-journey:training:reflection-notes', JSON.stringify(reflectionNotes)) }, [reflectionNotes])
+  useEffect(() => { localStorage.setItem('scripture-journey:training:error-notebook', JSON.stringify(errorNotebook)) }, [errorNotebook])
+  useEffect(() => { localStorage.setItem('scripture-journey:training:exam-answers', JSON.stringify(examAnswers)) }, [examAnswers])
+  useEffect(() => { localStorage.setItem('scripture-journey:training:exam-results', JSON.stringify(examResults)) }, [examResults])
   const currentModule = modules[activeModule]
   const currentLesson = currentModule.lessons[activeLesson]
   const lessonKey = `${activeModule}-${activeLesson}`
@@ -266,6 +318,32 @@ export default function InterpretationTrainingPage() {
     if (quizAnswers[lessonKey] === undefined) return
     setQuizSubmitted((items) => items.includes(lessonKey) ? items : [...items, lessonKey])
   }
+
+  const savePractice = () => {
+    if (!practiceDrafts[lessonKey]?.trim()) return
+    setPracticeSaved((items) => items.includes(lessonKey) ? items : [...items, lessonKey])
+  }
+
+  const toggleError = (key: string) => {
+    setErrorNotebook((items) => items.includes(key) ? items.filter((item) => item !== key) : [...items, key])
+  }
+
+  const submitExam = (moduleIndex: number) => {
+    const key = String(moduleIndex)
+    const answers = examAnswers[key] || {}
+    if (Object.keys(answers).length !== unitExams[moduleIndex].length) return
+    const score = unitExams[moduleIndex].filter((question, index) => answers[index] === question.answer).length
+    setExamResults((items) => ({ ...items, [key]: { score, submittedAt: new Date().toISOString() } }))
+  }
+
+  const totalExamAttempts = Object.keys(examResults).length
+  const examCorrect = Object.values(examResults).reduce((sum, result) => sum + result.score, 0)
+  const examQuestionCount = totalExamAttempts * 3
+  const quizCorrect = quizSubmitted.filter((key) => {
+    const [moduleIndex, lessonIndex] = key.split('-').map(Number)
+    return quizAnswers[key] === lessonQuizzes[key]?.answer && Number.isFinite(moduleIndex) && Number.isFinite(lessonIndex)
+  }).length
+  const learningScore = Math.round((completed.length / 12 * 40) + (quizSubmitted.length ? quizCorrect / quizSubmitted.length * 30 : 0) + (totalExamAttempts ? examCorrect / examQuestionCount * 30 : 0))
 
   const selectModule = (index: number) => {
     setActiveModule(index)
@@ -382,6 +460,52 @@ export default function InterpretationTrainingPage() {
               </div>
             </article>
           )}
+
+          <section className="training-workbench">
+            <div className="workbench-heading">
+              <div><span className="training-overline">YOUR STUDY RECORD</span><h2>学习档案</h2><p>学习进度、练习草稿和复习记录保存在当前浏览器中。</p></div>
+              <div className="learning-score"><strong>{learningScore}</strong><span>学习指数 / 100</span></div>
+            </div>
+            <div className="learning-stats">
+              <div><strong>{completed.length}<small>/12</small></strong><span>已完成课程</span></div>
+              <div><strong>{practiceSaved.length}</strong><span>已保存释经练习</span></div>
+              <div><strong>{quizCorrect}<small>/{quizSubmitted.length}</small></strong><span>随堂测验答对</span></div>
+              <div><strong>{totalExamAttempts}<small>/4</small></strong><span>已完成单元考试</span></div>
+            </div>
+            <div className="workbench-columns">
+              <div className="workbench-card">
+                <div className="workbench-card-title"><PenLine size={18}/><div><strong>释经写作练习</strong><small>LESSON {currentModule.number}.{String(activeLesson + 1).padStart(2, '0')}</small></div></div>
+                <p className="workbench-prompt">{currentLesson.practice}</p>
+                <label className="practice-label" htmlFor="practice-answer">你的观察与释经分析</label>
+                <textarea id="practice-answer" value={practiceDrafts[lessonKey] || ''} onChange={(event) => setPracticeDrafts((items) => ({ ...items, [lessonKey]: event.target.value }))} placeholder="写下你的观察：段落结构、文本证据、解释过程、仍然不确定的问题……" rows={7}/>
+                <div className="practice-footer"><span>{(practiceDrafts[lessonKey] || '').trim().length} 字符 · 自动保存草稿</span><button onClick={savePractice} disabled={!(practiceDrafts[lessonKey] || '').trim()}>保存练习</button></div>
+                <div className="ai-grading-notice"><strong>AI 释经批改 · 安全接入准备中</strong><p>目前先保存你的原始分析。AI 批改需要先接入个人登录与服务端身份验证，避免把模型密钥暴露在浏览器或让公开接口被滥用。完成安全接入后，会按文本证据、上下文、推理逻辑、神学准确性四项反馈。</p></div>
+              </div>
+              <div className="workbench-card">
+                <div className="workbench-card-title"><BookOpen size={18}/><div><strong>错题与反思本</strong><small>REVIEW NOTEBOOK</small></div></div>
+                <p className="workbench-hint">答错的题目可以加入复习本；也可以为当前课程记录自己的疑问。</p>
+                {errorNotebook.length ? <div className="error-list">{errorNotebook.map((key) => {
+                  const q = lessonQuizzes[key]
+                  return q ? <div className="error-item" key={key}><span>{modules[Number(key.split('-')[0])]?.lessons[Number(key.split('-')[1])]?.title}</span><p>{q.question}</p><button onClick={() => toggleError(key)}>移出复习本</button></div> : null
+                })}</div> : <div className="empty-notebook">尚未添加错题。测验答错后可将题目加入这里。</div>}
+                <label className="practice-label" htmlFor="reflection-note">本课疑问 / 反思</label>
+                <textarea id="reflection-note" rows={4} value={reflectionNotes[lessonKey] || ''} onChange={(event) => setReflectionNotes((items) => ({ ...items, [lessonKey]: event.target.value }))} placeholder="记录你还没有想通的地方，或下次需要查考的经文……"/>
+                <span className="autosave-note">反思内容自动保存在当前浏览器</span>
+              </div>
+            </div>
+            <div className="unit-exams">
+              <div className="unit-exams-heading"><div><span className="training-overline">UNIT ASSESSMENT</span><h3>单元综合考试</h3><p>每个单元三道综合题，检验你是否能把方法运用到新的问题上。</p></div><span className="exam-progress">{totalExamAttempts} / 4 已完成</span></div>
+              <div className="exam-tabs">{unitExams.map((_, index) => <button key={index} className={activeExam === index ? 'exam-tab active' : 'exam-tab'} onClick={() => setActiveExam(activeExam === index ? null : index)}>单元 {index + 1}{examResults[String(index)] ? <CheckCircle2 size={14}/> : null}</button>)}</div>
+              {activeExam !== null && <div className="exam-panel">
+                {unitExams[activeExam].map((question, questionIndex) => <div className="exam-question" key={question.question}>
+                  <h4>{questionIndex + 1}. {question.question}</h4>
+                  <div className="exam-options">{question.options.map((option, optionIndex) => <label key={option} className="exam-option"><input type="radio" name={`exam-${activeExam}-${questionIndex}`} checked={examAnswers[String(activeExam)]?.[questionIndex] === optionIndex} disabled={Boolean(examResults[String(activeExam)])} onChange={() => setExamAnswers((items) => ({ ...items, [String(activeExam)]: { ...(items[String(activeExam)] || {}), [questionIndex]: optionIndex } }))}/>{String.fromCharCode(65 + optionIndex)}. {option}</label>)}</div>
+                  {examResults[String(activeExam)] && <p className={examAnswers[String(activeExam)]?.[questionIndex] === question.answer ? 'exam-explanation good' : 'exam-explanation'}>{examAnswers[String(activeExam)]?.[questionIndex] === question.answer ? '回答正确。' : `正确答案：${String.fromCharCode(65 + question.answer)}。 `}{question.explanation}</p>}
+                </div>)}
+                {!examResults[String(activeExam)] ? <button className="exam-submit" disabled={Object.keys(examAnswers[String(activeExam)] || {}).length !== 3} onClick={() => submitExam(activeExam)}>提交单元考试</button> : <div className="exam-result">本单元成绩：{examResults[String(activeExam)].score} / 3 · {examResults[String(activeExam)].score >= 2 ? '达标' : '建议复习后再做'}</div>}
+              </div>}
+            </div>
+          </section>
         </div>
       </section>
 
