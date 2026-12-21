@@ -76,3 +76,29 @@
 .exam-result{margin-top:15px;padding:12px;background:#e2eadc;color:#536b49;font-size:12px}
 @media(max-width:760px){.training-workbench{padding:20px 15px}.workbench-columns{grid-template-columns:1fr}.learning-stats{grid-template-columns:repeat(2,1fr)}.learning-stats>div:nth-child(2){border-right:0}.learning-stats>div:nth-child(-n+2){border-bottom:1px solid #d1b995}.workbench-heading{align-items:flex-start}.unit-exams-heading{align-items:flex-start;flex-direction:column}}
 @media(max-width:420px){.learning-score{width:76px;height:76px;flex-basis:76px}.learning-score strong{font-size:28px}.practice-footer{align-items:flex-start;flex-direction:column}}
+
+.lesson-practice-lab{margin-top:26px;padding:24px;background:#eee2d1;border:1px solid #d1b995;color:#49392f}
+.practice-lab-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:17px}
+.practice-lab-heading h4{margin:7px 0 5px;font:600 20px 'Noto Serif SC',serif}
+.practice-lab-heading p{margin:0;color:#796958;font-size:11px;line-height:1.8}
+.practice-count{white-space:nowrap;color:#896943;font-size:11px}
+.practice-task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.practice-task{padding:17px;background:rgba(255,255,255,.48);border:1px solid #d8c4a8}
+.practice-task-top{display:flex;justify-content:space-between;gap:10px;color:#9a754b;font-size:10px}
+.practice-task-top span:last-child{color:#8b7968}
+.practice-task h5{margin:11px 0 8px;color:#4c3a2e;font:600 14px 'Noto Serif SC',serif}
+.practice-task>p{margin:0 0 13px;color:#625144;font-size:12px;line-height:1.9}
+.practice-task-input{box-sizing:border-box;width:100%;min-height:39px;padding:9px 11px;border:1px solid #d1b995;background:rgba(255,255,255,.7);color:#49392f;font:12px/1.7 'Noto Serif SC',serif}
+.practice-task-input:focus{outline:1px solid #a98558}
+.practice-select-options{display:grid;gap:7px}
+.practice-select-option{display:flex;gap:8px;align-items:flex-start;padding:9px 10px;background:rgba(255,255,255,.55);border:1px solid transparent;color:#625144;font-size:11px;line-height:1.7;cursor:pointer}
+.practice-select-option.selected{border-color:#b48b52;background:#f5ecdf}
+.practice-select-option input{margin-top:3px;accent-color:#8d6843}
+.practice-task-submit{margin-top:12px;padding:8px 14px;border:0;background:#6b5041;color:#fff3e5;font-size:11px;cursor:pointer}
+.practice-task-submit:disabled{opacity:.4;cursor:not-allowed}
+.practice-task-feedback{margin-top:12px;padding:11px 12px;background:#f0e5d5;border-left:3px solid #b48b52;color:#59483b}
+.practice-task-feedback.good{border-color:#819b76;background:#e6eddf}
+.practice-task-feedback.review{border-color:#bc8876;background:#f2e3dc}
+.practice-task-feedback strong{font-size:11px}
+.practice-task-feedback p{margin:6px 0 0;font-size:11px;line-height:1.8}
+@media(max-width:650px){.lesson-practice-lab{padding:18px 14px}.practice-task-list{grid-template-columns:1fr}.practice-lab-heading{align-items:flex-start;flex-direction:column;gap:8px}}
