@@ -131,7 +131,7 @@ button { cursor: pointer; }
   --hero-brown: #5b321e;
   margin: 16px 0 0;
   font-family: 'Ma Shan Zheng', 'Kaiti SC', STKaiti, KaiTi, cursive;
-  font-size: clamp(14px, 5.25vw, 73.5px);
+  font-size: clamp(21px, 7.875vw, 110.25px);
   font-weight: 400;
   line-height: 1.05;
   white-space: nowrap;
