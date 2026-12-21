@@ -131,19 +131,16 @@ button { cursor: pointer; }
   --hero-brown: #5b321e;
   margin: 16px 0 0;
   font-family: 'Ma Shan Zheng', 'Kaiti SC', STKaiti, KaiTi, cursive;
-  font-size: clamp(18.667px, 7vw, 98px);
+  font-size: clamp(28px, 10.5vw, 147px);
   font-weight: 400;
-  line-height: .9;
+  line-height: 1.05;
+  white-space: nowrap;
   letter-spacing: -.045em;
   color: var(--hero-brown);
   text-shadow: 0 .02em .09em rgba(255, 247, 228, .85);
 }
 
-.hero-title-line { display: block; white-space: nowrap; }
-.hero-title-line + .hero-title-line {
-  padding-inline-start: .46em;
-  margin-top: .045em;
-}
+.hero-title-line { display: inline-block; }
 
 .hero-title-line span { display: inline-block; transform-origin: 50% 63%; }
 .hero-title-line:first-child span:nth-child(1) { transform: translateY(.035em) rotate(-7deg) scale(1.07); }
@@ -339,8 +336,7 @@ button { cursor: pointer; }
       url('/images/cologne-cathedral-bg.png') 66% top / cover no-repeat;
   }
   .container.hero-grid { width: calc(100% - 28px); }
-  .hero .hero-title { margin-top: 18px; font-size: min(7vw, 43.333px); }
-  .hero-title-line + .hero-title-line { padding-inline-start: .26em; }
+  .hero .hero-title { margin-top: 18px; }
   .hero-text-link { margin-top: 22px; }
   .hero-visual { min-height: 310px; }
   .paper-front { inset: 12px 26px 34px 4px; padding: 36px 28px; }
