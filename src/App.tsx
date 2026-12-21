@@ -7,6 +7,7 @@ import ChapterPage from './pages/ChapterPage'
 import SermonsPage from './pages/SermonsPage'
 import SermonDetailPage from './pages/SermonDetailPage'
 import NotFoundPage from './pages/NotFoundPage'
+import InterpretationTrainingPage from './pages/InterpretationTrainingPage'
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           element={<ChapterPage />}
         />
         <Route path="/sermons" element={<SermonsPage />} />
+        <Route path="/training" element={<InterpretationTrainingPage />} />
         <Route
           path="/sermons/:id"
           element={<SermonDetailPage />}
