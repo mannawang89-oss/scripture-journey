@@ -131,7 +131,7 @@ button { cursor: pointer; }
   --hero-brown: #5b321e;
   margin: 16px 0 0;
   font-family: 'Ma Shan Zheng', 'Kaiti SC', STKaiti, KaiTi, cursive;
-  font-size: clamp(28px, 10.5vw, 147px);
+  font-size: clamp(14px, 5.25vw, 73.5px);
   font-weight: 400;
   line-height: 1.05;
   white-space: nowrap;
@@ -143,6 +143,13 @@ button { cursor: pointer; }
 .hero-title-line { display: inline-block; }
 
 .hero-title-line span { display: inline-block; transform-origin: 50% 63%; }
+.hero-title-line:first-child > :is(:nth-child(1), :nth-child(3), :nth-child(4)) {
+  font-size: 1.34em;
+  margin-inline-end: .055em;
+}
+.hero-title-line:first-child > :is(:nth-child(3), :nth-child(4)) {
+  color: #90601c;
+}
 .hero-title-line:first-child span:nth-child(1) { transform: translateY(.035em) rotate(-7deg) scale(1.07); }
 .hero-title-line:first-child span:nth-child(2) { transform: translateY(.035em) rotate(4deg) scale(.87); }
 .hero-title-line:first-child span:nth-child(3) { transform: rotate(-4deg) scale(1.05); }
