@@ -10,6 +10,7 @@ type Lesson = {
   objective: string
   content: string[]
   practice: string
+  practiceCoveredInLab?: boolean
   reflection: string
 }
 
@@ -87,6 +88,7 @@ const modules: Module[] = [
           '启示文学大量使用象征、异象和旧约意象。解释时要先寻找圣经内部的背景，不要急着把每个图像对应到当代新闻。'
         ],
         practice: '比较诗篇 23 篇与罗马书 8:1–4：指出两段经文各自主要使用什么表达方式，以及读者应当怎样调整阅读方法。',
+        practiceCoveredInLab: true,
         reflection: '我是否用同一种阅读方式处理所有经文？'
       },
       {
@@ -530,6 +532,7 @@ export default function InterpretationTrainingPage() {
   const currentModule = modules[activeModule]
   const currentLesson = currentModule.lessons[activeLesson]
   const lessonKey = `${activeModule}-${activeLesson}`
+  const showStandalonePractice = !currentLesson.practiceCoveredInLab
   const currentPracticeDraft = practiceDrafts[lessonKey] || ''
   const savedPracticeVersion = savedPracticeVersions[lessonKey]
   const practiceIsSaved = Boolean(savedPracticeVersion && currentPracticeDraft.trim() && savedPracticeVersion.text === currentPracticeDraft)
@@ -671,7 +674,7 @@ export default function InterpretationTrainingPage() {
               <div className="lesson-content">
                 {currentLesson.content.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
               </div>
-              <div className="lesson-practice"><span>课后练习</span><p>{currentLesson.practice}</p></div>
+              {showStandalonePractice && <div className="lesson-practice"><span>课后练习</span><p>{currentLesson.practice}</p></div>}
               <section className="lesson-quiz" aria-labelledby="lesson-quiz-title">
                 <div className="lesson-quiz-heading"><span>随堂测验</span><small>单项选择 · 检验本课核心知识与方法</small></div>
                 <h4 id="lesson-quiz-title">{currentQuiz.question}</h4>
@@ -740,41 +743,43 @@ export default function InterpretationTrainingPage() {
               <div><strong>{quizCorrect}<small>/{quizSubmitted.length}</small></strong><span>随堂测验答对</span></div>
               <div><strong>{totalExamAttempts}<small>/4</small></strong><span>已完成单元考试</span></div>
             </div>
-            <div className="workbench-columns">
-              <div className="workbench-card">
-                <div className="workbench-card-title"><PenLine size={18}/><div><strong>释经分析写作</strong><small>LESSON {currentModule.number}.{String(activeLesson + 1).padStart(2, '0')}</small></div></div>
-                <p className="workbench-prompt">{currentLesson.practice}</p>
-                <label className="practice-label" htmlFor="practice-answer">文本观察与释经分析</label>
-                <textarea id="practice-answer" value={currentPracticeDraft} onChange={(event) => {
-                  const value = event.target.value
-                  setPracticeDrafts((items) => ({ ...items, [lessonKey]: value }))
-                  setPracticeSaveError(null)
-                }} placeholder="请记录段落结构、文本证据、解释过程及尚待查证的问题。" rows={7}/>
-                <div className="practice-footer">
-                  <span>{currentPracticeDraft.trim().length} 字符 · {draftStorageError ? '草稿自动保存失败' : '草稿自动保存'}</span>
-                  <button type="button" onClick={savePractice} disabled={!currentPracticeDraft.trim()} style={practiceIsSaved ? { background: '#526649', display: 'inline-flex', alignItems: 'center', gap: '6px' } : undefined}>
-                    {practiceIsSaved && <CheckCircle2 size={14} />}{practiceIsSaved ? '已保存' : '保存练习'}
-                  </button>
+            <div className="workbench-columns" style={showStandalonePractice ? undefined : { gridTemplateColumns: 'minmax(0, 1fr)' }}>
+              {showStandalonePractice && (
+                <div className="workbench-card">
+                  <div className="workbench-card-title"><PenLine size={18}/><div><strong>释经分析写作</strong><small>LESSON {currentModule.number}.{String(activeLesson + 1).padStart(2, '0')}</small></div></div>
+                  <p className="workbench-prompt">{currentLesson.practice}</p>
+                  <label className="practice-label" htmlFor="practice-answer">文本观察与释经分析</label>
+                  <textarea id="practice-answer" value={currentPracticeDraft} onChange={(event) => {
+                    const value = event.target.value
+                    setPracticeDrafts((items) => ({ ...items, [lessonKey]: value }))
+                    setPracticeSaveError(null)
+                  }} placeholder="请记录段落结构、文本证据、解释过程及尚待查证的问题。" rows={7}/>
+                  <div className="practice-footer">
+                    <span>{currentPracticeDraft.trim().length} 字符 · {draftStorageError ? '草稿自动保存失败' : '草稿自动保存'}</span>
+                    <button type="button" onClick={savePractice} disabled={!currentPracticeDraft.trim()} style={practiceIsSaved ? { background: '#526649', display: 'inline-flex', alignItems: 'center', gap: '6px' } : undefined}>
+                      {practiceIsSaved && <CheckCircle2 size={14} />}{practiceIsSaved ? '已保存' : '保存练习'}
+                    </button>
+                  </div>
+                  <div role="status" aria-live="polite" style={{ marginTop: '10px', minHeight: '1.5em', fontSize: '12px', lineHeight: 1.7, color: practiceIsSaved && practiceSaveError?.key !== lessonKey ? '#526649' : '#85613b' }}>
+                    {practiceSaveError?.key === lessonKey ? practiceSaveError.message :
+                      practiceIsSaved ? `练习已保存 · ${new Date(savedPracticeVersion.savedAt).toLocaleString('zh-CN', { hour12: false })} · 刷新后可继续查看` :
+                      savedPracticeVersion ? '内容已修改，点击「保存练习」确认最新版本。' :
+                      legacyPracticeSaved.includes(lessonKey) ? '本课曾保存，点击「保存练习」确认当前版本。' :
+                      currentPracticeDraft.trim() ? '草稿尚未正式保存。' : ''}
+                  </div>
+                  <details key={lessonKey} className="practice-task-feedback open" style={{ padding: '16px', marginTop: '18px' }}>
+                    <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: '14px' }}>查看参考答案与解析</summary>
+                    <p style={{ fontSize: '13px' }}>建议独立完成写作后再查看。以下为示范分析，并非唯一正确的表述。</p>
+                    <h4 style={{ margin: '16px 0 8px', fontSize: '14px' }}>参考答案</h4>
+                    <p style={{ whiteSpace: 'pre-line', fontSize: '14px', lineHeight: 1.9 }}>{writingReferences[lessonKey].answer}</p>
+                    <h4 style={{ margin: '16px 0 8px', fontSize: '14px' }}>经文依据与自查要点</h4>
+                    <ul style={{ margin: '0', paddingLeft: '1.4em', fontSize: '13px', lineHeight: 1.9 }}>
+                      {writingReferences[lessonKey].points.map(point => <li key={point}>{point}</li>)}
+                    </ul>
+                    <p style={{ fontSize: '12px' }}>请依据经文核对自己的论证。本功能提供参考分析，不作自动评分。</p>
+                  </details>
                 </div>
-                <div role="status" aria-live="polite" style={{ marginTop: '10px', minHeight: '1.5em', fontSize: '12px', lineHeight: 1.7, color: practiceIsSaved && practiceSaveError?.key !== lessonKey ? '#526649' : '#85613b' }}>
-                  {practiceSaveError?.key === lessonKey ? practiceSaveError.message :
-                    practiceIsSaved ? `练习已保存 · ${new Date(savedPracticeVersion.savedAt).toLocaleString('zh-CN', { hour12: false })} · 刷新后可继续查看` :
-                    savedPracticeVersion ? '内容已修改，点击「保存练习」确认最新版本。' :
-                    legacyPracticeSaved.includes(lessonKey) ? '本课曾保存，点击「保存练习」确认当前版本。' :
-                    currentPracticeDraft.trim() ? '草稿尚未正式保存。' : ''}
-                </div>
-                <details key={lessonKey} className="practice-task-feedback open" style={{ padding: '16px', marginTop: '18px' }}>
-                  <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: '14px' }}>查看参考答案与解析</summary>
-                  <p style={{ fontSize: '13px' }}>建议独立完成写作后再查看。以下为示范分析，并非唯一正确的表述。</p>
-                  <h4 style={{ margin: '16px 0 8px', fontSize: '14px' }}>参考答案</h4>
-                  <p style={{ whiteSpace: 'pre-line', fontSize: '14px', lineHeight: 1.9 }}>{writingReferences[lessonKey].answer}</p>
-                  <h4 style={{ margin: '16px 0 8px', fontSize: '14px' }}>经文依据与自查要点</h4>
-                  <ul style={{ margin: '0', paddingLeft: '1.4em', fontSize: '13px', lineHeight: 1.9 }}>
-                    {writingReferences[lessonKey].points.map(point => <li key={point}>{point}</li>)}
-                  </ul>
-                  <p style={{ fontSize: '12px' }}>请依据经文核对自己的论证。本功能提供参考分析，不作自动评分。</p>
-                </details>
-              </div>
+              )}
               <div className="workbench-card">
                 <div className="workbench-card-title"><BookOpen size={18}/><div><strong>错题与学习记录</strong><small>REVIEW NOTEBOOK</small></div></div>
                 <p className="workbench-hint">可将答错题目加入复习清单，并记录本课尚待澄清的问题及后续查考事项。</p>
