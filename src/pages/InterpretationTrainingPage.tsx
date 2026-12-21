@@ -215,6 +215,81 @@ const modules: Module[] = [
 ]
 
 
+
+type PracticeTask = {
+  id: string
+  type: 'short' | 'fill' | 'select'
+  title: string
+  prompt: string
+  placeholder?: string
+  options?: string[]
+  answer?: string
+  reference: string
+  explanation: string
+}
+const practiceTasks: Record<string, PracticeTask[]> = {
+  '0-0': [
+    { id:'a', type:'fill', title:'填空：追踪逻辑', prompt:'腓立比书 2:1–4 从共同领受的恩典，推进到彼此____，并且不单顾自己的事。', answer:'谦卑', reference:'谦卑', explanation:'保罗从共同在基督里的劝勉，推进到同心、谦卑与顾念别人。' },
+    { id:'b', type:'short', title:'简答：解释指代', prompt:'请用自己的话说明：阅读一段经文时，为什么必须确认“他、他们、这事”等指代对象？', placeholder:'写出可能造成的误读，并举一个阅读步骤……', reference:'指代对象若找错，读者可能把行动者、对象或前文事件弄混，从而改变整段意思。应回看前后句，确认代词所指。', explanation:'重点不是术语，而是说明指代如何影响整段意思，并提出回看上下文的办法。' },
+    { id:'c', type:'select', title:'判断：先看什么证据', prompt:'你要解释腓立比书 2:1–4 的中心思想，哪项做法最稳妥？', options:['只引用第 4 节作为整段主题','观察 1–4 节重复表达、连接关系和思想推进','先用自己的经历决定经文意思'], answer:'观察 1–4 节重复表达、连接关系和思想推进', reference:'先整体观察段落，再归纳中心。', explanation:'整段的主旨必须能够解释段落内各句之间的关系。' }
+  ],
+  '0-1': [
+    { id:'a', type:'fill', title:'填空：段落边界', prompt:'判断段落边界时，要观察人物、场景、主题和论证是否发生____。', answer:'转换', reference:'转换', explanation:'段落边界通常由多项线索共同显示，不只看现代排版。' },
+    { id:'b', type:'short', title:'实战：拟定标题', prompt:'为路加福音 15:1–7 写一个不超过 15 字的段落标题，并说明 1–2 节如何引出比喻。', placeholder:'标题：……；引言作用：……', reference:'标题应概括整段寻找并欢喜接纳失丧者的主题；1–2 节交代税吏和罪人亲近耶稣、法利赛人和文士议论的处境，构成比喻的回应背景。', explanation:'标题应覆盖整段；解释应把比喻与开头的场景、争议连接起来。' },
+    { id:'c', type:'select', title:'判断：标题是否合格', prompt:'“耶稣寻找一只迷失的羊”作为路加福音 15:1–7 的标题，最需要补充考虑什么？', options:['它只描述比喻画面，还要涵盖耶稣回应批评、天上为罪人悔改欢喜的重点','标题必须逐字复制第 4 节','标题不能出现耶稣'], answer:'它只描述比喻画面，还要涵盖耶稣回应批评、天上为罪人悔改欢喜的重点', reference:'标题要概括整段，不只是其中一个画面。', explanation:'比喻的叙事细节服务于耶稣对当时批评的回应。' }
+  ],
+  '0-2': [
+    { id:'a', type:'fill', title:'填空：因果关系', prompt:'以弗所书 2:8–9 强调救恩本乎____，不是出于行为。', answer:'恩', reference:'恩', explanation:'经文强调救恩是恩典，不是人可以夸口的行为功劳。' },
+    { id:'b', type:'short', title:'实战：画出论证链', prompt:'用“因为／所以／为要”三个连接词，概括以弗所书 2:8–10 的论证关系。', placeholder:'因为……所以……为要……', reference:'因为救恩本乎恩、借着信，不是出于行为；所以人不能夸口；蒙恩的人在基督里被造，为要行善。', explanation:'要同时保留 8–9 节的恩典根基，以及第 10 节行善的目的，不能把行为说成赚取救恩的条件。' },
+    { id:'c', type:'select', title:'判断：区分根基与结果', prompt:'在以弗所书 2:8–10 中，善行最适合被理解为：', options:['获得救恩的交换条件','神在基督里拯救并更新人的结果与目的','与信仰毫无关系的附加项目'], answer:'神在基督里拯救并更新人的结果与目的', reference:'善行不是救恩的根基，而是蒙恩生命的目的与果子。', explanation:'第 10 节承接 8–9 节，不能割裂阅读。' }
+  ],
+  '1-0': [
+    { id:'a', type:'fill', title:'填空：文体辨认', prompt:'启示文学常使用象征、异象和旧约____来表达信息。', answer:'意象', reference:'意象', explanation:'解释启示文学时要留意其象征表达及圣经内部的意象关联。' },
+    { id:'b', type:'short', title:'实战：选择阅读方法', prompt:'比较诗篇 23 篇与罗马书 8:1–4：各自主要是什么文体表达？阅读方法应有什么不同？', placeholder:'诗篇 23：……；罗马书 8:……', reference:'诗篇 23 是诗歌，以牧人等意象表达信靠与引导；罗马书 8:1–4 是书信论证，需观察论点、因果和在基督里的新生命。', explanation:'说明文体差异如何改变观察重点，而不只是给文体贴标签。' },
+    { id:'c', type:'select', title:'判断：避免文体误读', prompt:'读启示录中的异象时，哪种做法更可靠？', options:['把每个图像直接对应现代新闻','先查上下文、旧约背景和象征在全书中的作用','完全忽略象征，只按字面新闻报道理解'], answer:'先查上下文、旧约背景和象征在全书中的作用', reference:'先让经文和圣经内部的意象解释经文。', explanation:'文体意识能避免把异象简单新闻化或任意寓意化。' }
+  ],
+  '1-1': [
+    { id:'a', type:'fill', title:'填空：平行句', prompt:'诗歌中的反义平行，常借两行之间的____来突出思想。', answer:'对比', reference:'对比', explanation:'反义平行通过对照强化表达。' },
+    { id:'b', type:'short', title:'实战：分辨经文与推想', prompt:'阅读诗篇 1:1–3，写出一个经文明说的“树”的特征，以及一个不应擅自加入的推论。', placeholder:'经文明说：……；不应擅自推论：……', reference:'经文明说树栽在溪水旁、按时结果子、叶子不枯干；不应将树的每个生物细节都强行解释为独立教义。', explanation:'练习把文本证据与个人联想分开。' },
+    { id:'c', type:'select', title:'判断：比喻解释边界', prompt:'解释“义人像一棵树”时，最重要的限制是：', options:['把树的每个细节都转成教义','根据诗篇上下文判断比喻强调的相似点','认为比喻没有真实意义'], answer:'根据诗篇上下文判断比喻强调的相似点', reference:'比喻要按上下文确定重点。', explanation:'不要把比喻无限细节化，也不要抹去它真实的表达功能。' }
+  ],
+  '1-2': [
+    { id:'a', type:'fill', title:'填空：拆解句子', prompt:'读长句时，先找主语、谓语和宾语，再辨认修饰、条件、原因和____。', answer:'结果', reference:'结果', explanation:'句法关系帮助读者听清整句话的逻辑。' },
+    { id:'b', type:'short', title:'实战：现代汉语复述', prompt:'阅读希伯来书 6:4–6，先不解释整段神学争议。请描述你会怎样划分句子主干、条件表达和结果。', placeholder:'主干：……；条件或修饰：……；结果：……', reference:'应辨认“论到……的人”“若……就……”等结构，注意分词修饰、条件关系和后续结果，并避免在句法尚未理清前直接下结论。', explanation:'本题考查句法观察过程，不要求在本课解决整段神学争议。' },
+    { id:'c', type:'select', title:'判断：关键词的作用', prompt:'遇到“故此、然而、惟独”等词语，首先应当：', options:['确认它在句子中的逻辑作用','只背词典释义','忽略它们直接读下一节'], answer:'确认它在句子中的逻辑作用', reference:'先确认连接词在句中的作用。', explanation:'这些词常标记转折、推论、限定等逻辑关系。' }
+  ],
+  '2-0': [
+    { id:'a', type:'fill', title:'填空：证据层级', prompt:'背景研究要区分经文明说、可靠历史资料和仍不确定的____。', answer:'推论', reference:'推论', explanation:'推论不能被表述成经文明确陈述的事实。' },
+    { id:'b', type:'short', title:'实战：建立背景档案', prompt:'以腓立比书为例，列出你要调查的四项背景问题，并说明你会如何标记资料可信度。', placeholder:'作者／读者／处境／目的……', reference:'可调查作者、收信对象、写作处境、书信目的；分别标记经文直接信息、可靠历史资料和仍有争议的推断。', explanation:'好的背景档案不仅收集信息，也标明证据来源和确定程度。' },
+    { id:'c', type:'select', title:'判断：资料使用', prompt:'某背景资料很有趣，但无法解释当前段落。你应该：', options:['仍然把它作为本段中心','暂时搁置，优先解释与文本直接相关的资料','把它写成经文明确说过的事实'], answer:'暂时搁置，优先解释与文本直接相关的资料', reference:'背景资料必须服务于经文解释。', explanation:'资料丰富不等于解释准确，相关性和证据质量更重要。' }
+  ],
+  '2-1': [
+    { id:'a', type:'fill', title:'填空：词义判断', prompt:'词典提供词义的可能性，具体的____决定本处含义。', answer:'语境', reference:'语境', explanation:'上下文、搭配、句法和作者用法共同限定词义。' },
+    { id:'b', type:'short', title:'实战：研究重复词', prompt:'约翰福音 15:1–8 中“住在”反复出现。请写出你会观察的两个上下文线索，以及它们怎样帮助确定词义。', placeholder:'线索一：……；线索二：……', reference:'可观察命令与应许的关系、枝子与葡萄树的比喻、结果子与离开基督的对照，从而理解“住在”与持续连结、门徒生命及结果子的关系。', explanation:'不能只查词典，要让重复用法和段落论证彼此解释。' },
+    { id:'c', type:'select', title:'判断：原文工具', prompt:'一个原文字词有多个词义，最稳妥的选择是：', options:['把所有词义都放进解释','选最少见的词义以显得深入','结合上下文、搭配和句法判断'], answer:'结合上下文、搭配和句法判断', reference:'词义必须由语境限定。', explanation:'原文工具是辅助，不是脱离上下文的捷径。' }
+  ],
+  '2-2': [
+    { id:'a', type:'fill', title:'填空：互文阅读', prompt:'研究新约引用旧约时，先回到旧约出处，阅读原段落及其____。', answer:'上下文', reference:'上下文', explanation:'旧约原处境是理解新约引用的重要基础。' },
+    { id:'b', type:'short', title:'实战：比较引用', prompt:'比较路加福音 4:16–21 与以赛亚书 61:1–2：请列出一项连续之处和一项需要进一步研究的差异。', placeholder:'连续之处：……；需要研究的差异：……', reference:'两处都涉及受膏者、传好信息、释放被掳等盼望；路加记载耶稣宣告经文今日应验，且引用范围与以赛亚文本的完整段落存在值得观察的差异。', explanation:'先准确指出文本现象，再谨慎讨论作者为何这样引用。' },
+    { id:'c', type:'select', title:'判断：引用的第一步', prompt:'看到新约引用旧约，第一步最适合做什么？', options:['只看新约经节，不读旧约','回到旧约原段落，理解其历史和文学上下文','先把它套入当代新闻'], answer:'回到旧约原段落，理解其历史和文学上下文', reference:'先读旧约原处境，再看新约如何使用。', explanation:'这能避免断章取义，也帮助看见救赎历史中的发展。' }
+  ],
+  '3-0': [
+    { id:'a', type:'fill', title:'填空：神学方法', prompt:'圣经神学追踪启示在历史中的____；系统神学综合全本圣经的教义教导。', answer:'展开', reference:'展开', explanation:'两者关注角度不同，却能彼此帮助。' },
+    { id:'b', type:'short', title:'实战：并读两段经文', prompt:'比较以弗所书 2:8–10 与雅各书 2:14–26。分别写出两段在回应什么问题，再说明如何避免让一段取消另一段。', placeholder:'以弗所书关注：……；雅各书关注：……；整合：……', reference:'以弗所书强调救恩不是靠行为赚取；雅各书反对没有行为、没有实际表现的空洞信心。应先分别读清论题，再综合理解信心与行为的关系。', explanation:'不要只用一句口号抹平两段的论证重点。' },
+    { id:'c', type:'select', title:'判断：神学整合', prompt:'两段经文看起来有张力时，首先应该：', options:['删去其中一段的意义','分别确认语境、对象和论题，再寻求整合','只保留自己最熟悉的解释'], answer:'分别确认语境、对象和论题，再寻求整合', reference:'先正确解释局部，再进行整本圣经的整合。', explanation:'神学整合不能代替具体释经。' }
+  ],
+  '3-1': [
+    { id:'a', type:'fill', title:'填空：应用路径', prompt:'从经文走向今天，先确认原意，再提炼跨时代的____，最后考虑今日处境。', answer:'原则', reference:'原则', explanation:'应用应当从经文原意生长出来。' },
+    { id:'b', type:'short', title:'实战：应用桥梁', prompt:'阅读路加福音 10:25–37。分别写出当时听众面对的挑战、段落揭示的邻舍原则，以及今天一个具体应用。', placeholder:'当时挑战：……；原则：……；今天应用：……', reference:'耶稣挑战听众对“谁是我的邻舍”的边界设定；邻舍是以怜悯行动接近有需要的人；今日应用应具体表现为跨越身份边界的怜悯行动，而非泛泛说“要做好人”。', explanation:'应用需要经过原意和原则的桥梁，不能只写个人联想。' },
+    { id:'c', type:'select', title:'判断：福音应用', prompt:'合乎福音的应用应当：', options:['只给出道德命令，不提神的作为','从经文原意出发，留意神的作为、基督救赎和信徒回应','只讲个人感受'], answer:'从经文原意出发，留意神的作为、基督救赎和信徒回应', reference:'福音应用不是脱离救赎的道德口号。', explanation:'应用既认真对待经文命令，也要放在神恩典的作为中理解。' }
+  ],
+  '3-2': [
+    { id:'a', type:'fill', title:'填空：释经摘要', prompt:'一份可靠的释经摘要，每个重要判断都应有具体的经文____。', answer:'证据', reference:'证据', explanation:'读者应能沿着证据理解结论如何得出。' },
+    { id:'b', type:'short', title:'实战：写作提纲', prompt:'选一段 5–10 节经文，为 300–500 字释经摘要拟定四个小标题，并指出至少三处要引用的文本证据。', placeholder:'一、段落主旨……\n二、结构观察……\n三、神学意义……\n四、应用……', reference:'提纲可包括段落主旨、上下文与结构、关键词或背景、神学意义和应用；证据应标明具体节数，并注明仍不确定的问题。', explanation:'评分重点是结构清楚、证据具体、推论边界诚实，而不是术语数量。' },
+    { id:'c', type:'select', title:'判断：表达质量', prompt:'释经摘要中遇到学界或教会传统存在争议的问题，最恰当的写法是：', options:['隐藏争议，写成没有疑问的事实','说明主要观点与证据，并标明自己的判断及其限度','只列出个人结论，不提供证据'], answer:'说明主要观点与证据，并标明自己的判断及其限度', reference:'有争议处应谨慎表述，清楚区分事实、解释和判断。', explanation:'严谨不等于假装没有争议，而是诚实说明证据和解释边界。' }
+  ]
+}
+
 type LessonQuiz = {
   question: string
   options: string[]
@@ -296,6 +371,14 @@ export default function InterpretationTrainingPage() {
   })
   const [activeExam, setActiveExam] = useState<number | null>(null)
 
+  const [taskAnswers, setTaskAnswers] = useState<Record<string, string>>(() => {
+    try { return JSON.parse(localStorage.getItem('scripture-journey:training:task-answers') || '{}') as Record<string, string> } catch { return {} }
+  })
+  const [taskSubmitted, setTaskSubmitted] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem('scripture-journey:training:task-submitted') || '[]') as string[] } catch { return [] }
+  })
+
+
 
   useEffect(() => { localStorage.setItem('scripture-journey:training:completed', JSON.stringify(completed)) }, [completed])
   useEffect(() => { localStorage.setItem('scripture-journey:training:quiz-answers', JSON.stringify(quizAnswers)) }, [quizAnswers])
@@ -306,6 +389,8 @@ export default function InterpretationTrainingPage() {
   useEffect(() => { localStorage.setItem('scripture-journey:training:error-notebook', JSON.stringify(errorNotebook)) }, [errorNotebook])
   useEffect(() => { localStorage.setItem('scripture-journey:training:exam-answers', JSON.stringify(examAnswers)) }, [examAnswers])
   useEffect(() => { localStorage.setItem('scripture-journey:training:exam-results', JSON.stringify(examResults)) }, [examResults])
+  useEffect(() => { localStorage.setItem('scripture-journey:training:task-answers', JSON.stringify(taskAnswers)) }, [taskAnswers])
+  useEffect(() => { localStorage.setItem('scripture-journey:training:task-submitted', JSON.stringify(taskSubmitted)) }, [taskSubmitted])
   const currentModule = modules[activeModule]
   const currentLesson = currentModule.lessons[activeLesson]
   const lessonKey = `${activeModule}-${activeLesson}`
@@ -453,6 +538,33 @@ export default function InterpretationTrainingPage() {
                     <button onClick={() => setQuizSubmitted((items) => items.filter((item) => item !== lessonKey))}>重新作答</button>
                   </div>
                 )}
+              </section>
+
+              <section className="lesson-practice-lab">
+                <div className="practice-lab-heading">
+                  <div><span className="training-overline">FIELD PRACTICE · APPLY</span><h4>本课实战训练</h4><p>每课三种不同形式：填空检验概念、简答训练观察与推理、情境判断检验方法。共 36 道新增练习。</p></div>
+                  <span className="practice-count">{practiceTasks[lessonKey].filter(task => taskSubmitted.includes(`${lessonKey}-${task.id}`)).length} / 3 已完成</span>
+                </div>
+                <div className="practice-task-list">
+                  {practiceTasks[lessonKey].map((task, taskIndex) => {
+                    const taskKey = `${lessonKey}-${task.id}`
+                    const submitted = taskSubmitted.includes(taskKey)
+                    const value = taskAnswers[taskKey] || ''
+                    const isCorrect = task.type === 'short' ? null : value.trim().toLowerCase().replace(/[。！？\s]/g, '') === (task.answer || '').toLowerCase().replace(/[。！？\s]/g, '')
+                    return <article className="practice-task" key={task.id}>
+                      <div className="practice-task-top"><span>练习 {taskIndex + 1} · {task.type === 'fill' ? '填空题' : task.type === 'short' ? '简答题' : '情境判断'}</span><span>{submitted ? '已提交' : '待完成'}</span></div>
+                      <h5>{task.title}</h5>
+                      <p>{task.prompt}</p>
+                      {task.type === 'select' ? <div className="practice-select-options">{task.options?.map(option => <label key={option} className={value === option ? 'practice-select-option selected' : 'practice-select-option'}><input type="radio" name={taskKey} value={option} checked={value === option} disabled={submitted} onChange={() => setTaskAnswers(items => ({...items, [taskKey]: option}))}/>{option}</label>)}</div> :
+                        <input className="practice-task-input" value={value} disabled={submitted} placeholder={task.placeholder || '输入你的答案'} onChange={event => setTaskAnswers(items => ({...items, [taskKey]: event.target.value}))} />}
+                      {!submitted ? <button className="practice-task-submit" disabled={!value.trim()} onClick={() => setTaskSubmitted(items => [...items, taskKey])}>提交本题</button> :
+                        <div className={isCorrect === null ? 'practice-task-feedback open' : isCorrect ? 'practice-task-feedback good' : 'practice-task-feedback review'}>
+                          <strong>{isCorrect === null ? '参考思路' : isCorrect ? '回答正确' : '再核对一下'}</strong>
+                          <p><b>参考答案：</b>{task.reference}</p><p>{task.explanation}</p>
+                        </div>}
+                    </article>
+                  })}
+                </div>
               </section>
               <div className="lesson-reflection"><span>反思 · REFLECT</span><p>{currentLesson.reflection}</p></div>
               <div className="lesson-actions">
