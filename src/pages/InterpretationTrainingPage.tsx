@@ -471,9 +471,20 @@ export default function InterpretationTrainingPage() {
   const [practiceDrafts, setPracticeDrafts] = useState<Record<string, string>>(() => {
     try { return JSON.parse(localStorage.getItem('scripture-journey:training:practice-drafts') || '{}') as Record<string, string> } catch { return {} }
   })
-  const [practiceSaved, setPracticeSaved] = useState<string[]>(() => {
-    try { return JSON.parse(localStorage.getItem('scripture-journey:training:practice-saved') || '[]') as string[] } catch { return [] }
+  const [legacyPracticeSaved] = useState<string[]>(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem('scripture-journey:training:practice-saved') || '[]')
+      return Array.isArray(stored) ? stored.filter((key): key is string => typeof key === 'string') : []
+    } catch { return [] }
   })
+  const [savedPracticeVersions, setSavedPracticeVersions] = useState<Record<string, { text: string; savedAt: string }>>(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem('scripture-journey:training:practice-versions') || '{}')
+      return stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {}
+    } catch { return {} }
+  })
+  const [practiceSaveError, setPracticeSaveError] = useState<{ key: string; message: string } | null>(null)
+  const [draftStorageError, setDraftStorageError] = useState(false)
   const [reflectionNotes, setReflectionNotes] = useState<Record<string, string>>(() => {
     try { return JSON.parse(localStorage.getItem('scripture-journey:training:reflection-notes') || '{}') as Record<string, string> } catch { return {} }
   })
@@ -504,8 +515,12 @@ export default function InterpretationTrainingPage() {
   useEffect(() => { localStorage.setItem('scripture-journey:training:completed', JSON.stringify(completed)) }, [completed])
   useEffect(() => { localStorage.setItem('scripture-journey:training:quiz-answers', JSON.stringify(quizAnswers)) }, [quizAnswers])
   useEffect(() => { localStorage.setItem('scripture-journey:training:quiz-submitted', JSON.stringify(quizSubmitted)) }, [quizSubmitted])
-  useEffect(() => { localStorage.setItem('scripture-journey:training:practice-drafts', JSON.stringify(practiceDrafts)) }, [practiceDrafts])
-  useEffect(() => { localStorage.setItem('scripture-journey:training:practice-saved', JSON.stringify(practiceSaved)) }, [practiceSaved])
+  useEffect(() => {
+    try {
+      localStorage.setItem('scripture-journey:training:practice-drafts', JSON.stringify(practiceDrafts))
+      setDraftStorageError(false)
+    } catch { setDraftStorageError(true) }
+  }, [practiceDrafts])
   useEffect(() => { localStorage.setItem('scripture-journey:training:reflection-notes', JSON.stringify(reflectionNotes)) }, [reflectionNotes])
   useEffect(() => { localStorage.setItem('scripture-journey:training:error-notebook', JSON.stringify(errorNotebook)) }, [errorNotebook])
   useEffect(() => { localStorage.setItem('scripture-journey:training:exam-answers', JSON.stringify(examAnswers)) }, [examAnswers])
@@ -515,6 +530,10 @@ export default function InterpretationTrainingPage() {
   const currentModule = modules[activeModule]
   const currentLesson = currentModule.lessons[activeLesson]
   const lessonKey = `${activeModule}-${activeLesson}`
+  const currentPracticeDraft = practiceDrafts[lessonKey] || ''
+  const savedPracticeVersion = savedPracticeVersions[lessonKey]
+  const practiceIsSaved = Boolean(savedPracticeVersion && currentPracticeDraft.trim() && savedPracticeVersion.text === currentPracticeDraft)
+  const practiceSavedCount = new Set([...legacyPracticeSaved, ...Object.keys(savedPracticeVersions)]).size
   const isComplete = completed.includes(lessonKey)
   const currentQuiz = lessonQuizzes[lessonKey]
   const quizWasSubmitted = quizSubmitted.includes(lessonKey)
@@ -526,8 +545,18 @@ export default function InterpretationTrainingPage() {
   }
 
   const savePractice = () => {
-    if (!practiceDrafts[lessonKey]?.trim()) return
-    setPracticeSaved((items) => items.includes(lessonKey) ? items : [...items, lessonKey])
+    if (!currentPracticeDraft.trim()) return
+    const nextVersions = { ...savedPracticeVersions, [lessonKey]: { text: currentPracticeDraft, savedAt: new Date().toISOString() } }
+    try {
+      // Persist the draft and explicitly saved version before showing success.
+      localStorage.setItem('scripture-journey:training:practice-drafts', JSON.stringify(practiceDrafts))
+      localStorage.setItem('scripture-journey:training:practice-versions', JSON.stringify(nextVersions))
+      setSavedPracticeVersions(nextVersions)
+      setPracticeSaveError(null)
+      setDraftStorageError(false)
+    } catch {
+      setPracticeSaveError({ key: lessonKey, message: '保存未成功：浏览器存储不可用或空间不足。请先复制保留答案，再重试。' })
+    }
   }
 
   const toggleError = (key: string) => {
@@ -707,7 +736,7 @@ export default function InterpretationTrainingPage() {
             </div>
             <div className="learning-stats">
               <div><strong>{completed.length}<small>/12</small></strong><span>已完成课程</span></div>
-              <div><strong>{practiceSaved.length}</strong><span>已保存释经练习</span></div>
+              <div><strong>{practiceSavedCount}</strong><span>已保存释经练习</span></div>
               <div><strong>{quizCorrect}<small>/{quizSubmitted.length}</small></strong><span>随堂测验答对</span></div>
               <div><strong>{totalExamAttempts}<small>/4</small></strong><span>已完成单元考试</span></div>
             </div>
@@ -716,8 +745,24 @@ export default function InterpretationTrainingPage() {
                 <div className="workbench-card-title"><PenLine size={18}/><div><strong>释经分析写作</strong><small>LESSON {currentModule.number}.{String(activeLesson + 1).padStart(2, '0')}</small></div></div>
                 <p className="workbench-prompt">{currentLesson.practice}</p>
                 <label className="practice-label" htmlFor="practice-answer">文本观察与释经分析</label>
-                <textarea id="practice-answer" value={practiceDrafts[lessonKey] || ''} onChange={(event) => setPracticeDrafts((items) => ({ ...items, [lessonKey]: event.target.value }))} placeholder="请记录段落结构、文本证据、解释过程及尚待查证的问题。" rows={7}/>
-                <div className="practice-footer"><span>{(practiceDrafts[lessonKey] || '').trim().length} 字符 · 草稿自动保存</span><button onClick={savePractice} disabled={!(practiceDrafts[lessonKey] || '').trim()}>保存练习</button></div>
+                <textarea id="practice-answer" value={currentPracticeDraft} onChange={(event) => {
+                  const value = event.target.value
+                  setPracticeDrafts((items) => ({ ...items, [lessonKey]: value }))
+                  setPracticeSaveError(null)
+                }} placeholder="请记录段落结构、文本证据、解释过程及尚待查证的问题。" rows={7}/>
+                <div className="practice-footer">
+                  <span>{currentPracticeDraft.trim().length} 字符 · {draftStorageError ? '草稿自动保存失败' : '草稿自动保存'}</span>
+                  <button type="button" onClick={savePractice} disabled={!currentPracticeDraft.trim()} style={practiceIsSaved ? { background: '#526649', display: 'inline-flex', alignItems: 'center', gap: '6px' } : undefined}>
+                    {practiceIsSaved && <CheckCircle2 size={14} />}{practiceIsSaved ? '已保存' : '保存练习'}
+                  </button>
+                </div>
+                <div role="status" aria-live="polite" style={{ marginTop: '10px', minHeight: '1.5em', fontSize: '12px', lineHeight: 1.7, color: practiceIsSaved && practiceSaveError?.key !== lessonKey ? '#526649' : '#85613b' }}>
+                  {practiceSaveError?.key === lessonKey ? practiceSaveError.message :
+                    practiceIsSaved ? `练习已保存 · ${new Date(savedPracticeVersion.savedAt).toLocaleString('zh-CN', { hour12: false })} · 刷新后可继续查看` :
+                    savedPracticeVersion ? '内容已修改，点击「保存练习」确认最新版本。' :
+                    legacyPracticeSaved.includes(lessonKey) ? '本课曾保存，点击「保存练习」确认当前版本。' :
+                    currentPracticeDraft.trim() ? '草稿尚未正式保存。' : ''}
+                </div>
                 <details key={lessonKey} className="practice-task-feedback open" style={{ padding: '16px', marginTop: '18px' }}>
                   <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: '14px' }}>查看参考答案与解析</summary>
                   <p style={{ fontSize: '13px' }}>建议独立完成写作后再查看。以下为示范分析，并非唯一正确的表述。</p>
