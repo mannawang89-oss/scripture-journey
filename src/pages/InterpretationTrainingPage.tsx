@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { ChangeEvent } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock3, GraduationCap, Lightbulb, PenLine } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import './InterpretationTrainingPage.css'
@@ -456,13 +457,36 @@ const unitExams: ExamQuestion[][] = [
   ]
 ]
 
+const completionStorageKey = 'scripture-journey:training:completed'
+const completionBackupFormat = 'scripture-journey:training-completion:v1'
+const validCompletionKeys = new Set(modules.flatMap((module, moduleIndex) =>
+  module.lessons.map((_, lessonIndex) => `${moduleIndex}-${lessonIndex}`)
+))
+
+function parseCompletionKeys(value: unknown): string[] {
+  if (!Array.isArray(value) || !value.every(key => typeof key === 'string' && validCompletionKeys.has(key))) {
+    throw new Error('Invalid course completion data')
+  }
+  return [...new Set(value)]
+}
+
+function readCourseCompletion() {
+  const value = localStorage.getItem(completionStorageKey)
+  return value === null ? [] : parseCompletionKeys(JSON.parse(value))
+}
+
 export default function InterpretationTrainingPage() {
   const [activeModule, setActiveModule] = useState(0)
   const [activeLesson, setActiveLesson] = useState(0)
   const [showLesson, setShowLesson] = useState(false)
-  const [completed, setCompleted] = useState<string[]>(() => {
-    try { return JSON.parse(localStorage.getItem('scripture-journey:training:completed') || '[]') as string[] } catch { return [] }
+  const [initialCompletion] = useState(() => {
+    try { return { items: readCourseCompletion(), issue: '' } }
+    catch { return { items: [], issue: '暂时无法读取此浏览器的完成记录。原有数据未被覆盖。' } }
   })
+  const [completed, setCompleted] = useState(initialCompletion.items)
+  const [completionMessage, setCompletionMessage] = useState(initialCompletion.issue)
+  const [backupMessage, setBackupMessage] = useState('')
+  const completionImport = useRef<HTMLInputElement>(null)
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>(() => {
     try { return JSON.parse(localStorage.getItem('scripture-journey:training:quiz-answers') || '{}') as Record<string, number> } catch { return {} }
   })
@@ -514,7 +538,15 @@ export default function InterpretationTrainingPage() {
 
 
 
-  useEffect(() => { localStorage.setItem('scripture-journey:training:completed', JSON.stringify(completed)) }, [completed])
+  useEffect(() => {
+    const syncCompletion = (event: StorageEvent) => {
+      if (event.key !== completionStorageKey) return
+      try { setCompleted(readCourseCompletion()) }
+      catch { setCompletionMessage('暂时无法读取此浏览器的完成记录。原有数据未被覆盖。') }
+    }
+    window.addEventListener('storage', syncCompletion)
+    return () => window.removeEventListener('storage', syncCompletion)
+  }, [])
   useEffect(() => { localStorage.setItem('scripture-journey:training:quiz-answers', JSON.stringify(quizAnswers)) }, [quizAnswers])
   useEffect(() => { localStorage.setItem('scripture-journey:training:quiz-submitted', JSON.stringify(quizSubmitted)) }, [quizSubmitted])
   useEffect(() => {
@@ -590,7 +622,65 @@ export default function InterpretationTrainingPage() {
   }
 
   const toggleComplete = () => {
-    setCompleted((items) => isComplete ? items.filter((item) => item !== lessonKey) : [...items, lessonKey])
+    try {
+      const next = new Set(readCourseCompletion())
+      if (isComplete) next.delete(lessonKey)
+      else next.add(lessonKey)
+      const items = [...next]
+      localStorage.setItem(completionStorageKey, JSON.stringify(items))
+      setCompleted(items)
+      setCompletionMessage(isComplete ? '已取消标记，并保存到此浏览器。' : '完成记录已保存到此浏览器。')
+    } catch {
+      setCompletionMessage('保存失败，原记录未更改。请确认浏览器允许此网站保存数据。')
+    }
+  }
+
+  const exportCompletion = () => {
+    try {
+      const items = readCourseCompletion()
+      const file = new Blob([JSON.stringify({ format: completionBackupFormat, completed: items }, null, 2)], { type: 'application/json' })
+      const url = URL.createObjectURL(file)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `scripture-journey-progress-${new Date().toISOString().slice(0, 10)}.json`
+      document.body.append(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+      setBackupMessage(`已导出 ${items.length} 课的完成记录。`)
+    } catch {
+      setBackupMessage('导出失败，暂时无法读取此浏览器的完成记录。')
+    }
+  }
+
+  const importCompletion = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0]
+    event.currentTarget.value = ''
+    if (!file) return
+
+    let imported: string[]
+    try {
+      if (file.size > 64 * 1024) throw new Error('Unexpected backup size')
+      const data: unknown = JSON.parse(await file.text())
+      if (typeof data !== 'object' || data === null || !('format' in data) || data.format !== completionBackupFormat || !('completed' in data)) {
+        throw new Error('Unexpected backup format')
+      }
+      imported = parseCompletionKeys(data.completed)
+    } catch {
+      setBackupMessage('不是有效的完成记录备份。现有进度未更改。')
+      return
+    }
+
+    try {
+      const existing = readCourseCompletion()
+      const merged = [...new Set([...existing, ...imported])]
+      localStorage.setItem(completionStorageKey, JSON.stringify(merged))
+      setCompleted(merged)
+      setCompletionMessage('')
+      setBackupMessage(`导入成功，新增 ${merged.length - existing.length} 课，现有完成记录已保留。`)
+    } catch {
+      setBackupMessage('保存失败，现有进度未更改。请检查浏览器的网站数据设置。')
+    }
   }
 
   return (
@@ -729,6 +819,7 @@ export default function InterpretationTrainingPage() {
                 <button className={isComplete ? 'lesson-complete done' : 'lesson-complete'} onClick={toggleComplete}>{isComplete ? <CheckCircle2 size={17} /> : <BookOpen size={17} />}{isComplete ? '已完成' : '标记课程完成'}</button>
                 <button className="lesson-next" onClick={() => { if (activeLesson < currentModule.lessons.length - 1) setActiveLesson(activeLesson + 1); else if (activeModule < modules.length - 1) { setActiveModule(activeModule + 1); setActiveLesson(0) } else setShowLesson(false) }}>下一课 <ArrowRight size={16} /></button>
               </div>
+              {completionMessage && <p className="autosave-note" role="status">{completionMessage}</p>}
             </article>
           )}
 
@@ -742,6 +833,15 @@ export default function InterpretationTrainingPage() {
               <div><strong>{practiceSavedCount}</strong><span>已保存释经练习</span></div>
               <div><strong>{quizCorrect}<small>/{quizSubmitted.length}</small></strong><span>随堂测验答对</span></div>
               <div><strong>{totalExamAttempts}<small>/4</small></strong><span>已完成单元考试</span></div>
+            </div>
+            <div className="workbench-card" style={{ marginBottom: '18px' }}>
+              <div className="practice-footer" style={{ flexWrap: 'wrap', justifyContent: 'flex-start', gap: '8px' }}>
+                <button type="button" onClick={exportCompletion}>导出完成记录</button>
+                <button type="button" onClick={() => completionImport.current?.click()}>导入完成记录</button>
+                <input ref={completionImport} type="file" accept=".json,application/json" hidden onChange={importCompletion} />
+              </div>
+              <p className="workbench-hint">换网址、浏览器或设备前，可先导出再导入。导入只合并已完成课程，不覆盖现有记录，不包含答题内容。</p>
+              <p className="autosave-note" role="status">{backupMessage || initialCompletion.issue}</p>
             </div>
             <div className="workbench-columns" style={showStandalonePractice ? undefined : { gridTemplateColumns: 'minmax(0, 1fr)' }}>
               {showStandalonePractice && (
