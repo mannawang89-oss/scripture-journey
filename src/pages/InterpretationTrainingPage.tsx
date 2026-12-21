@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock3, GraduationCap, Lightbulb, PenLine } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import './InterpretationTrainingPage.css'
@@ -214,15 +214,58 @@ const modules: Module[] = [
   }
 ]
 
+
+type LessonQuiz = {
+  question: string
+  options: string[]
+  answer: number
+  explanation: string
+}
+
+const lessonQuizzes: Record<string, LessonQuiz> = {
+  '0-0': { question: '读腓立比书 2:1–4 时，最稳妥的第一步是什么？', options: ['先挑出最喜欢的一节作为主题', '观察连接词、重复表达，并读完整段落', '先查每个词的希腊文词根', '直接把经文应用到某个具体的人身上'], answer: 1, explanation: '先观察段落整体与文本线索，再解释单句；原文工具不能取代上下文阅读。' },
+  '0-1': { question: '判断一个段落是否结束，哪项证据最有帮助？', options: ['页面刚好换页', '现代译本出现了小标题', '人物、场景或主题发生转换，且前一论述已完成', '这一节刚好是熟悉的金句'], answer: 2, explanation: '段落边界应综合主题、场景、说话对象和论证完整度判断；排版标题只能作为参考。' },
+  '0-2': { question: '在以弗所书 2:8–10 中，第 10 节与前文最适合怎样理解？', options: ['行为是赚取救恩的条件', '行为与恩典完全无关', '善行是神在基督里拯救并更新人的结果与目的', '第 10 节开启了一个毫无关联的新主题'], answer: 2, explanation: '8–9 节强调救恩本乎恩、借着信，不出于行为；10 节说明蒙恩的人在基督里被造，为要行善。' },
+  '1-0': { question: '为什么解释启示文学时要特别留意文体？', options: ['因为其中每个图像都对应一条现代新闻', '因为象征、异象和旧约意象需要按文学语境解释', '因为启示文学不需要上下文', '因为它只表达作者个人情绪'], answer: 1, explanation: '文体影响表达方式。启示文学使用象征和异象，应先查考段落及圣经内部的意象脉络。' },
+  '1-1': { question: '解释诗篇 1:1–3 的“像一棵树”，最重要的限制是什么？', options: ['把树的每个生物特征都变成教义', '只查树木百科全书', '根据诗篇上下文判断比喻强调的相似点', '认为比喻没有真实意义'], answer: 2, explanation: '比喻通常强调特定相似点。这里要观察栽在溪水旁、按时结果子等如何描绘义人的生命状态。' },
+  '1-2': { question: '遇到和合本长句读不懂，哪种方法最合理？', options: ['只背每个生僻词的词典释义', '先找主谓宾，再辨认修饰、条件、原因和结果', '跳过整段，只读小标题', '立即用自己的观点替换原句'], answer: 1, explanation: '先拆解句法关系，再用现代汉语复述，有助于理解而不取代经文。' },
+  '2-0': { question: '使用历史背景资料时，以下哪种做法最严谨？', options: ['把所有背景推测当作经文明说', '背景知识越多，解释就一定越准确', '区分经文明说、可靠历史资料与仍不确定的推论', '用背景资料取代经文上下文'], answer: 2, explanation: '释经需要标明证据层级。合理推论不能冒充经文本身明确陈述的事实。' },
+  '2-1': { question: '一个希腊文或希伯来文词有多个词义时，如何判断它在本节的意思？', options: ['把词典列出的所有意思都放进去', '只选择最神秘的意思', '结合上下文、搭配、句法和作者用法判断', '完全忽略句子结构'], answer: 2, explanation: '词义由具体语境限定。词典提供可能性，不能代替对当前句子的分析。' },
+  '2-2': { question: '研究路加福音 4:16–21 对以赛亚书的引用，第一步应当做什么？', options: ['只看网络上的一句解释', '回到以赛亚书原段落及其上下文', '先把经文套进今天的政治事件', '只比较两个译本的标点'], answer: 1, explanation: '先理解旧约原处境，再观察路加如何引用和呈现应验，才能看清互文关系。' },
+  '3-0': { question: '圣经神学与系统神学的关系，哪项表述正确？', options: ['两者完全相同', '圣经神学追踪启示在历史中的展开，系统神学综合全本圣经的教义教导', '系统神学可以跳过经文原意', '圣经神学只研究旧约'], answer: 1, explanation: '两者关注角度不同、彼此帮助；都不能用教义标签取代具体经文的解释。' },
+  '3-1': { question: '从经文走向今天的应用，最合理的路径是什么？', options: ['先想到一个生活建议，再找经文支持', '只重复当时文化细节', '先确认原意，再找跨时代原则并考虑今日处境', '把经文变成不带福音的道德口号'], answer: 2, explanation: '应用应从经文原意与中心原则生长出来，同时考虑原处境和今日处境的异同。' },
+  '3-2': { question: '一份有证据的释经摘要，最重要的质量标准是什么？', options: ['使用尽可能多的神学术语', '结论能由清楚的经文证据支持，并诚实标出不确定处', '只写个人感受', '不需要说明上下文'], answer: 1, explanation: '释经表达要让读者看见论点如何从文本证据得出；不确定之处应明确标注。' }
+}
+
 export default function InterpretationTrainingPage() {
   const [activeModule, setActiveModule] = useState(0)
   const [activeLesson, setActiveLesson] = useState(0)
   const [showLesson, setShowLesson] = useState(false)
-  const [completed, setCompleted] = useState<string[]>([])
+  const [completed, setCompleted] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem('scripture-journey:training:completed') || '[]') as string[] } catch { return [] }
+  })
+  const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>(() => {
+    try { return JSON.parse(localStorage.getItem('scripture-journey:training:quiz-answers') || '{}') as Record<string, number> } catch { return {} }
+  })
+  const [quizSubmitted, setQuizSubmitted] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem('scripture-journey:training:quiz-submitted') || '[]') as string[] } catch { return [] }
+  })
+
+  useEffect(() => { localStorage.setItem('scripture-journey:training:completed', JSON.stringify(completed)) }, [completed])
+  useEffect(() => { localStorage.setItem('scripture-journey:training:quiz-answers', JSON.stringify(quizAnswers)) }, [quizAnswers])
+  useEffect(() => { localStorage.setItem('scripture-journey:training:quiz-submitted', JSON.stringify(quizSubmitted)) }, [quizSubmitted])
   const currentModule = modules[activeModule]
   const currentLesson = currentModule.lessons[activeLesson]
   const lessonKey = `${activeModule}-${activeLesson}`
   const isComplete = completed.includes(lessonKey)
+  const currentQuiz = lessonQuizzes[lessonKey]
+  const quizWasSubmitted = quizSubmitted.includes(lessonKey)
+  const quizIsCorrect = quizAnswers[lessonKey] === currentQuiz.answer
+
+  const submitQuiz = () => {
+    if (quizAnswers[lessonKey] === undefined) return
+    setQuizSubmitted((items) => items.includes(lessonKey) ? items : [...items, lessonKey])
+  }
 
   const selectModule = (index: number) => {
     setActiveModule(index)
@@ -311,6 +354,27 @@ export default function InterpretationTrainingPage() {
                 {currentLesson.content.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
               </div>
               <div className="lesson-practice"><span>练习 · TRY IT</span><p>{currentLesson.practice}</p></div>
+              <section className="lesson-quiz" aria-labelledby="lesson-quiz-title">
+                <div className="lesson-quiz-heading"><span>随堂测验 · QUICK CHECK</span><small>单选题 · 检验本课核心概念</small></div>
+                <h4 id="lesson-quiz-title">{currentQuiz.question}</h4>
+                <div className="lesson-quiz-options">
+                  {currentQuiz.options.map((option, index) => (
+                    <label key={option} className={quizWasSubmitted && index === currentQuiz.answer ? 'quiz-option correct' : quizWasSubmitted && quizAnswers[lessonKey] === index ? 'quiz-option incorrect' : quizAnswers[lessonKey] === index ? 'quiz-option chosen' : 'quiz-option'}>
+                      <input type="radio" name={lessonKey} value={index} checked={quizAnswers[lessonKey] === index} disabled={quizWasSubmitted} onChange={() => setQuizAnswers((answers) => ({ ...answers, [lessonKey]: index }))} />
+                      <span>{String.fromCharCode(65 + index)}.</span>{option}
+                    </label>
+                  ))}
+                </div>
+                {!quizWasSubmitted ? (
+                  <button className="quiz-submit" onClick={submitQuiz} disabled={quizAnswers[lessonKey] === undefined}>提交答案</button>
+                ) : (
+                  <div className={quizIsCorrect ? 'quiz-feedback correct' : 'quiz-feedback incorrect'}>
+                    <strong>{quizIsCorrect ? '回答正确' : '再理解一下'}</strong>
+                    <p>{currentQuiz.explanation}</p>
+                    <button onClick={() => setQuizSubmitted((items) => items.filter((item) => item !== lessonKey))}>重新作答</button>
+                  </div>
+                )}
+              </section>
               <div className="lesson-reflection"><span>反思 · REFLECT</span><p>{currentLesson.reflection}</p></div>
               <div className="lesson-actions">
                 <button className={isComplete ? 'lesson-complete done' : 'lesson-complete'} onClick={toggleComplete}>{isComplete ? <CheckCircle2 size={17} /> : <BookOpen size={17} />}{isComplete ? '已标记完成' : '标记本课完成'}</button>
