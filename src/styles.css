@@ -97,12 +97,12 @@ button { cursor: pointer; }
   min-height: 610px;
   display: flex;
   align-items: center;
-  padding: 96px 0;
+  padding: clamp(44px, 5vw, 76px) 0;
   color: #382b25;
   border-bottom: 3px double rgba(182,150,104,.42);
   overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(248,238,217,.96) 0%, rgba(248,238,217,.86) 36%, rgba(248,238,217,.28) 65%, rgba(248,238,217,.08) 100%),
+    linear-gradient(105deg, rgba(248,238,217,.97) 0%, rgba(248,238,217,.91) 38%, rgba(248,238,217,.61) 69%, rgba(248,238,217,.17) 100%),
     url('/images/cologne-cathedral-bg.png') right top / cover no-repeat;
 }
 .hero::before {
@@ -112,24 +112,42 @@ button { cursor: pointer; }
   pointer-events: none;
   border: 1px solid rgba(182,150,104,.13);
 }
-.hero-grid { display: block; }
-.hero-copy { max-width: 760px; }
+.container.hero-grid { display: block; width: min(1600px, 100% - 80px); }
+.hero-copy { max-width: none; }
 .eyebrow { color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
 .hero h1, .section-heading h2, .book-card h3, .chapter-intro h3 {
   font-family: 'Noto Serif SC', serif;
 }
 .hero-volume { margin: 0 0 20px; color: var(--gold); font: 500 13px/1.2 'Cormorant Garamond', serif; letter-spacing: .2em; text-transform: uppercase; }
 .hero-ornament { display: block; width: 38px; padding-bottom: 15px; color: var(--gold); border-bottom: 1px solid var(--gold); font-size: 10px; }
-.hero .hero-copy h1 {
-  margin: 20px 0 0;
+.hero .hero-title {
+  --hero-brown: #5b321e;
+  margin: 16px 0 0;
   font-family: 'Ma Shan Zheng', 'Kaiti SC', STKaiti, KaiTi, cursive;
-  font-size: clamp(52px, 7.1vw, 98px);
+  font-size: clamp(56px, 21vw, 294px);
   font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: .025em;
-  color: #3a291e;
-  text-shadow: 0 1px 14px rgba(255, 248, 231, .5);
+  line-height: .9;
+  letter-spacing: -.045em;
+  color: var(--hero-brown);
+  text-shadow: 0 .02em .09em rgba(255, 247, 228, .85);
 }
+
+.hero-title-line { display: block; white-space: nowrap; }
+.hero-title-line + .hero-title-line {
+  padding-inline-start: .46em;
+  margin-top: .045em;
+}
+
+.hero-title-line span { display: inline-block; transform-origin: 50% 63%; }
+.hero-title-line:first-child span:nth-child(1) { transform: translateY(.035em) rotate(-7deg) scale(1.07); }
+.hero-title-line:first-child span:nth-child(2) { transform: translateY(.035em) rotate(4deg) scale(.87); }
+.hero-title-line:first-child span:nth-child(3) { transform: rotate(-4deg) scale(1.05); }
+.hero-title-line:first-child span:nth-child(4) { transform: translateY(-.035em) rotate(5deg); }
+.hero-title-line:last-child span:nth-child(1) { transform: rotate(-5deg) scale(.92); }
+.hero-title-line:last-child span:nth-child(2) { transform: translateY(.025em) rotate(6deg) scale(1.08); }
+.hero-title-line:last-child span:nth-child(3) { transform: translateY(-.04em) rotate(-4deg) scale(1.05); }
+
+
 .hero-copy .hero-intro { max-width: 520px; margin: 0; color: #705f53; line-height: 1.9; font-size: 15px; }
 .hero-text-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 30px; padding-bottom: 7px; color: #73512d; border-bottom: 1px solid currentColor; font-size: 14px; letter-spacing: .06em; }
 .hero-text-link:hover { color: #3a291e; }
@@ -292,7 +310,7 @@ button { cursor: pointer; }
   .mobile-nav a { padding: 12px 0; color: #aa9988; }
   .hero-grid, .reading-layout { grid-template-columns: 1fr; }
   .hero { padding-top: 58px; }
-  .hero-grid { gap: 50px; }
+  .container.hero-grid { gap: 50px; width: calc(100% - 40px); }
   .hero-copy { margin-inline: auto; text-align: center; }
   .hero-ornament { margin: 0 auto; }
   .hero h1, .hero-copy .hero-intro { margin-left: auto; margin-right: auto; }
@@ -313,12 +331,9 @@ button { cursor: pointer; }
       linear-gradient(0deg, #f5e7cb 0%, rgba(247, 233, 207, .96) 30%, rgba(248, 238, 217, .76) 58%, rgba(248, 238, 217, .10) 100%),
       url('/images/cologne-cathedral-bg.png') 66% top / cover no-repeat;
   }
-  .hero .hero-copy h1 {
-    max-width: 4.22em;
-    margin-inline: auto;
-    font-size: clamp(44px, 12.5vw, 70px);
-    line-height: 1.1;
-  }
+  .container.hero-grid { width: calc(100% - 28px); }
+  .hero .hero-title { margin-top: 18px; font-size: min(21vw, 130px); }
+  .hero-title-line + .hero-title-line { padding-inline-start: .26em; }
   .hero-text-link { margin-top: 22px; }
   .hero-visual { min-height: 310px; }
   .paper-front { inset: 12px 26px 34px 4px; padding: 36px 28px; }

@@ -21,7 +21,10 @@ export default function HomePage() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <span className="hero-ornament" aria-hidden="true">✦</span>
-            <h1>祢的帐幕在人间</h1>
+            <h1 className="hero-title" aria-label="祢的帐幕在人间">
+              <span className="hero-title-line" aria-hidden="true"><span>祢</span><span>的</span><span>帐</span><span>幕</span></span>
+              <span className="hero-title-line" aria-hidden="true"><span>在</span><span>人</span><span>间</span></span>
+            </h1>
             <Link className="hero-text-link" to="/bible">
               翻开圣经目录 <ArrowRight size={16} />
             </Link>
