@@ -102,3 +102,12 @@
 .practice-task-feedback strong{font-size:11px}
 .practice-task-feedback p{margin:6px 0 0;font-size:11px;line-height:1.8}
 @media(max-width:650px){.lesson-practice-lab{padding:18px 14px}.practice-task-list{grid-template-columns:1fr}.practice-lab-heading{align-items:flex-start;flex-direction:column;gap:8px}}
+
+.lesson-scripture{margin:22px 0 26px;padding:22px 24px;background:#e9dece;border:1px solid #cdb18d;color:#49392f;box-shadow:inset 3px 0 #b48b52}
+.lesson-scripture-heading{display:flex;align-items:center;gap:11px;color:#8d6843}
+.lesson-scripture-heading>div{display:flex;flex-direction:column;gap:4px}
+.lesson-scripture-heading span{font:600 10px 'Cormorant Garamond',serif;letter-spacing:.15em}
+.lesson-scripture-heading strong{font:600 15px 'Noto Serif SC',serif;color:#49392f}
+.lesson-scripture>p{margin:17px 0 12px;color:#51443b;font:14px/2.15 'Noto Serif SC',serif;white-space:pre-line;letter-spacing:.015em}
+.lesson-scripture>small{display:block;padding-top:10px;border-top:1px solid #d5c1a5;color:#8a7764;font-size:10px;line-height:1.7}
+@media(max-width:600px){.lesson-scripture{padding:18px 15px}.lesson-scripture>p{font-size:13px;line-height:2}}
